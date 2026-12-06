@@ -57,10 +57,11 @@ body{background:#cfe3ff;color:#171a21}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .top{position:relative;background:var(--tag);color:light-dark(#171a21,#eef0f5);padding:16px 16px 20px;border-radius:0 0 28px 28px;overflow:hidden}
 .top .dt{font-size:13px;opacity:.75}
-.top .chara{position:absolute;right:-6px;top:20px;width:136px;pointer-events:none}
-.bub{position:relative;max-width:220px;margin-top:12px;background:var(--card);border-radius:20px;padding:12px 16px;font-size:16px;font-weight:500;line-height:1.5;box-shadow:0 4px 16px rgba(30,60,120,.08)}
+.top .chara{position:absolute;right:-12px;top:4px;width:170px;height:220px}
+.top .pill{margin-top:12px}
+.bub{position:relative;max-width:210px;min-height:48px;transition:opacity .15s cubic-bezier(.22,1,.36,1);margin-top:12px;background:var(--card);border-radius:20px;padding:12px 16px;font-size:16px;font-weight:500;line-height:1.5;box-shadow:0 4px 16px rgba(30,60,120,.08)}
 .bub::after{content:"";position:absolute;right:-8px;top:24px;border:8px solid transparent;border-left-color:var(--card);border-right:0}
-.bub span{display:block;white-space:nowrap}
+.bub span{display:block}
 .bub b{font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
 .tot{display:flex;align-items:baseline;gap:4px;margin-top:16px;font-size:14px}
 .tot .num{font-size:48px}
@@ -94,7 +95,24 @@ body{background:#cfe3ff;color:#171a21}
 .tile.soon .rate{color:var(--sub)}
 .sec2h{display:flex;justify-content:space-between;align-items:baseline;padding:28px 20px 12px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:18px}
 .sec2h span:last-child{font-family:inherit;font-size:13px;font-weight:500;color:var(--sub)}
-.chara-e{display:block;width:120px;margin:8px auto 12px}
+.cs{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cs img{display:block;width:100%;height:100%;object-fit:contain}
+.cs.live img{display:none}
+.cs canvas{position:absolute;inset:0;width:100%;height:100%}
+.chara-e{width:150px;height:180px;margin:0 auto 12px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:14px;background:var(--card);font-size:13px;box-shadow:0 1px 2px rgba(20,30,60,.06)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--k-qr-i)}
+.pill.busy i{animation:busy 1s cubic-bezier(.22,1,.36,1) infinite alternate}
+@keyframes busy{from{opacity:.3}to{opacity:1}}
+.work{width:240px;height:220px;margin:8px auto 0}
+.o6p{display:flex;justify-content:center;margin-top:4px}
+.side{float:right;width:110px;height:140px;margin:-8px -8px 0 8px}
+.hd-c{width:64px;height:80px;margin:-12px -8px -8px 0}
+.cel{position:absolute;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:8px;background:rgba(12,18,36,.28);transition:opacity .3s cubic-bezier(.22,1,.36,1);animation:celin .3s cubic-bezier(.22,1,.36,1)}
+.cel.out{opacity:0}
+.cel .cs{width:240px;height:260px}
+.cel p{background:var(--card);color:var(--ink);padding:8px 16px;border-radius:20px;font-weight:700}
+@keyframes celin{from{opacity:0}}
 .sec{padding:32px 16px 8px;font-size:13px;color:var(--sub);font-weight:500;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
 .row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:80px;padding:16px;border-bottom:1px solid var(--line);text-align:left;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
 .row:active{background:var(--face)}
@@ -154,11 +172,13 @@ body{background:#cfe3ff;color:#171a21}
 .ck svg{width:14px;height:14px;stroke:var(--inv);fill:none;stroke-width:3;display:none}
 [aria-pressed=true] .ck{background:var(--ink);box-shadow:none}
 [aria-pressed=true] .ck svg{display:block}
+.counter .mini{flex:none;width:48px;height:56px;margin:-12px -4px -12px -8px}
+.counter>span:nth-last-child(2){flex:1}
 .counter{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tag);color:#111;border-radius:10px;padding:8px 14px;font-weight:700}
 .counter .num{font-size:36px;margin-right:2px}
 .found{margin-top:14px;font-weight:700}
 .hero{background:var(--tag);color:#111;padding:20px 16px 26px}
-.hchara{display:block;width:120px;margin:0 0 12px auto}
+.hchara{width:170px;height:200px;margin:-8px -8px 8px auto}
 .icon{width:56px;height:56px;border-radius:14px;background:#111;color:var(--tag);display:grid;place-items:center;font-weight:900;font-size:30px;font-family:"Noto Sans JP",sans-serif;margin-bottom:28px}
 .hero h2{font-size:30px;line-height:1.25;margin:0 0 10px}
 .losses{list-style:none;margin:6px 0 0;padding:0}
@@ -267,6 +287,7 @@ details summary::-webkit-details-marker{display:none}
   </div>
 </div>
 <script src="data.js"></script>
+<script type="module" src="chara.js"></script>
 <script>
 {
 const M = window.MOCK;
@@ -322,7 +343,8 @@ function obTop(step, back) {
   const bars = Array.from({ length: 6 }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('');
   return `<div class="obtop">${back ? `<button class="back" data-a="go" data-v="${back}"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>戻る</button>` : '<span></span>'}<div class="prog">${bars}</div></div>`;
 }
-const counter = () => `<div class="counter"><span>あなた向けのお得</span><span><span class="num">${mine().length}</span>件</span></div>`;
+const cs = (mode, play, cls) => `<div class="cs ${cls || ''}" data-chara="${mode}" data-play="${play || ''}"><img src="img/chara.webp" alt=""></div>`;
+const counter = () => `<div class="counter">${cs('idle', '', 'mini')}<span>あなた向けのお得</span><span><span class="num">${mine().length}</span>件</span></div>`;
 const optsHTML = (list) => `<div class="opts">${list.map((w) => `<button class="opt" data-a="wal" data-v="${esc(w)}" aria-pressed="${st.wallet.includes(w)}">${esc(w)}<span class="ck">${check}</span></button>`).join('')}</div>`;
 const WAL = { O2: ['card', '持っている<br>クレジットカードは？', 'O1', 'O3'], O3: ['qr', 'よく使う<br>QR決済・電子マネーは？', 'O2', 'O4'], O4: ['point', 'ためている<br>共通ポイントは？', 'O3', 'O5'] };
 
@@ -338,7 +360,7 @@ function cityPicker() {
 }
 
 const S = {
-  O1: () => `<div class="ob"><div class="hero"><img class="hchara" src="img/chara.webp" alt=""><h2>動かないと損する<br>お得だけ、知らせます。</h2><p>持っている決済と住んでいる街に合わせて、エントリーや締め切りを見張ります。</p></div>
+  O1: () => `<div class="ob"><div class="hero">${cs('wave', '', 'hchara')}<h2>動かないと損する<br>お得だけ、知らせます。</h2><p>持っている決済と住んでいる街に合わせて、エントリーや締め切りを見張ります。</p></div>
     <div class="body"><ul class="losses"><li>エントリーを忘れて、還元されなかった<span>エントリー必須のキャンペーンは少なくありません</span></li><li>住んでいる市の還元を、終わってから知った<span>自治体の還元は最大20〜30%のことも</span></li><li>期間限定のお得が、いつの間にか終わっていた<span>締め切りの前日にお知らせします</span></li></ul>
     <p class="priv">保存するのは、持っている決済の種類と市区町村だけです。カード番号や利用明細は聞きません。</p></div>
     <div class="foot"><button class="btn pri" data-a="go" data-v="O2">はじめる</button></div></div>`,
@@ -348,21 +370,21 @@ const S = {
   O5: () => `<div class="ob">${obTop(4, 'O4')}<div class="body"><h2>住んでいる<br>市区町村は？</h2><p class="lead">市や区の決済還元と照らし合わせます。</p>${cityPicker()}</div>
     <div class="foot">${counter()}<button class="btn pri" data-a="go" data-v="O6" ${st.city ? '' : 'disabled'}>次へ</button></div></div>`,
   O6: () => { const lines = ['財布の中身と照らし合わせています', `${esc(st.city || 'お住まいの街')}の広報をめくっています`, '5と0のつく日を数えています', '締め切りの近い順に並べています'];
-    return `<div class="ob">${obTop(5)}<div class="body"><h2>あなた専用の<br>お得リストを作っています</h2><div class="bar"><i id="bar"></i></div>
+    return `<div class="ob">${obTop(5)}<div class="body"><h2>あなた専用の<br>お得リストを作っています</h2>${cs('work', '', 'work')}<div class="o6p"><p class="pill busy" id="pill"><i></i><span>${lines[0]}</span></p></div><div class="bar"><i id="bar"></i></div>
     <ul class="steps">${lines.map((l, i) => `<li id="s${i}"><span class="ck">${check}</span>${l}</li>`).join('')}</ul></div></div>`; },
   O7: () => { const m = mine(); const td = todos(); const wk = m.filter((c) => started(c) && keyOf(c) - T() <= 6).length; const ct = m.filter((c) => c.city).length;
     if (!m.length) return `<div class="ob">${obTop(6)}<div class="empty"><h3>今あなたに当てはまるお得はありません</h3><p>持っている決済をもう一度見直してみてください。</p><button class="btn pri" data-a="go" data-v="O2">財布を見直す</button></div></div>`;
     const top = [...m].filter(started).sort((a, b) => keyOf(a) - keyOf(b)).slice(0, 3);
-    return `<div class="ob">${obTop(6)}<div class="body"><div class="total"><span class="num">${m.length}</span><b>件、見つかりました</b></div><p class="lead">あなたの財布と${esc(st.city)}に当てはまるお得です。</p>
+    return `<div class="ob">${obTop(6)}<div class="body">${cs('idle', 'cheer', 'side')}<div class="total"><span class="num">${m.length}</span><b>件、見つかりました</b></div><p class="lead">あなたの財布と${esc(st.city)}に当てはまるお得です。</p>
     <div class="stats"><div><span>エントリーが必要</span><span class="num">${td.length}</span></div><div><span>今週で締め切り・終了</span><span class="num">${wk}</span></div><div><span>${esc(st.city)}の還元</span><span class="num">${ct}</span></div></div>
     <p class="sec" style="padding-left:0">締め切りが近いもの</p><div class="list0">${top.map(row).join('')}</div></div>
     <div class="foot"><button class="btn pri" data-a="go" data-v="O8">次へ</button></div></div>`; },
   O8: () => { const c = todos().filter((x) => started(x) || x.dl != null)[0];
     if (!c) return `<div class="ob"><div class="body"><h2>エントリーが必要なものは、今はありません</h2><p class="lead">新しく出たら、やることに並びます。</p></div><div class="foot"><button class="btn pri" data-a="home">ホームへ</button></div></div>`;
-    return `<div class="ob"><div class="body"><h2>まず1つ、片づけましょう</h2><p class="lead">締め切りがいちばん近いエントリーです。公式ページでエントリーしたら、判子を押してください。</p><div class="tagw">${tag(c)}</div></div>
+    return `<div class="ob"><div class="body">${cs('idle', 'wave', 'side')}<h2>まず1つ、片づけましょう</h2><p class="lead">締め切りがいちばん近いエントリーです。公式ページでエントリーしたら、判子を押してください。</p><div class="tagw">${tag(c)}</div></div>
     <div class="foot"><a class="btn sec2" href="${esc(c.url)}" target="_blank" rel="noopener">公式ページでエントリー</a><button class="btn pri" data-a="ob8" data-v="${c.id}">エントリーした</button><button class="btn ghost" data-a="home">あとで</button></div></div>`; },
   O8done: () => { const c = byId(st.r.id);
-    return `<div class="ob"><div class="body"><h2>1つ片づきました</h2><p class="lead">残りのエントリーは「やること」に並んでいます。締め切りが近づいたらお知らせします。</p><div class="tagw">${tag(c)}</div></div><div class="foot"><button class="btn pri" data-a="home">ホームへ</button></div></div>`; },
+    return `<div class="ob"><div class="body">${cs('idle', 'cheer', 'side')}<h2>1つ片づきました</h2><p class="lead">残りのエントリーは「やること」に並んでいます。締め切りが近づいたらお知らせします。</p><div class="tagw">${tag(c)}</div></div><div class="foot"><button class="btn pri" data-a="home">ホームへ</button></div></div>`; },
   H: () => {
     const m = mine(); const f = st.filter;
     const list = m.filter((c) => f === 'all' || (f === 'entry' ? c.entry : !!c.city));
@@ -371,7 +393,7 @@ const S = {
     let h = top(m) + askCard();
     if (st.notify.asked && !st.notify.enabled) h += '<button class="off" data-a="tab" data-v="S">通知はオフです。設定から変えられます</button>';
     h += `<div class="seg">${[['all', 'すべて'], ['entry', 'エントリー必須'], ['city', '自治体']].map(([k, l]) => `<button data-a="filter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
-    if (!m.length) return h + `<div class="empty"><img class="chara-e" src="img/chara.webp" alt=""><h3>今あなたに当てはまるお得はありません</h3><p>持っている決済を見直すと、見つかるかもしれません。</p><button class="btn sec2" data-a="ew">財布を見直す</button></div>`;
+    if (!m.length) return h + `<div class="empty">${cs('rest', '', 'chara-e')}<h3>今あなたに当てはまるお得はありません</h3><p>持っている決済を見直すと、見つかるかもしれません。</p><button class="btn sec2" data-a="ew">財布を見直す</button></div>`;
     if (!now.length && !soon.length) h += `<div class="empty"><p>${f === 'city' ? `${esc(st.city)}の還元は、今はありません。` : '該当するものはありません。'}</p></div>`;
     if (now.length) h += `<p class="sec2h"><span>開催中</span><span>${now.length}件</span></p><div class="grid">${now.map(tile).join('')}</div>`;
     if (soon.length) h += `<p class="sec2h"><span>まもなく開始</span><span>${soon.length}件</span></p><div class="grid">${soon.map(tile).join('')}</div>`;
@@ -381,8 +403,9 @@ const S = {
     const td = todos();
     const gone = mine().concat(C.filter((c) => matched(c) && c.e === T() - 1)).filter((c) => c.entry && !isIn(c) && c.dl === T() - 1);
     const done = C.filter((c) => matched(c) && isIn(c) && c.e >= T() - 1);
-    let h = `<div class="hd"><div><small>エントリーが必要で、まだのもの</small><h1>やること</h1></div><span class="cnt">${td.length}件</span></div>`;
-    if (!td.length && !gone.length) h += '<div class="empty"><h3>エントリー忘れはありません</h3><p>新しく出たら、ここに並びます。</p></div>';
+    const calm = !td.length && !gone.length;
+    let h = `<div class="hd"><div><small>エントリーが必要で、まだのもの</small><h1>やること</h1></div>${calm ? '' : cs('idle', '', 'hd-c')}<span class="cnt">${td.length}件</span></div>`;
+    if (calm) h += `<div class="empty">${cs('rest', '', 'chara-e')}<h3>エントリー忘れはありません</h3><p>新しく出たら、ここに並びます。</p></div>`;
     h += td.map((c) => `<div class="todo" id="t${c.id}"><button class="cb" data-a="tick" data-v="${c.id}" aria-label="エントリー済みにする"><i></i></button><button class="tap" data-a="open" data-v="${c.id}"><span class="prov">${esc(c.provider)}</span><span class="ttl">${esc(c.title)}</span></button>${leftHTML(c)}</div>`).join('');
     h += [...new Set(gone)].map((c) => `<div class="todo gone"><span></span><span><span class="prov">${esc(c.provider)}</span><span class="ttl">${esc(c.title)}</span></span><span class="left"><small>期限切れ</small></span></div>`).join('');
     if (done.length) h += `<details><summary>エントリー済み ${done.length}件</summary>${done.map(row).join('')}</details>`;
@@ -431,6 +454,7 @@ function tile(c) {
   }
   return `<button class="tile${started(c) ? '' : ' soon'}" data-a="open" data-v="${c.id}"><span class="hd2"><span class="kind k-${k}"><svg viewBox="0 0 24 24">${KIND[k]}</svg></span>${d}</span>${rateHTML(c.rate)}<span class="pn">${esc(c.provider)}</span><span class="meter" style="color:var(--k-${k}-i)"><i style="width:${Math.round(frac * 100)}%"></i></span>${isIn(c) ? `<span class="done" aria-label="エントリー済み">${check}</span>` : ''}</button>`;
 }
+let sayList = [], sayIdx = 0;
 function top(m) {
   const d = day(T()).getDate(); const has = (w) => st.wallet.includes(w);
   const urgent = m.filter((c) => started(c) && keyOf(c) - T() <= 1);
@@ -441,13 +465,15 @@ function top(m) {
     else { let k = 1; while (day(T() + k).getDate() % 5) k++; say.push(`5と0の日まで、あと<b>${k}</b>日`); }
   } else if (has('イオンカード') && (d === 20 || d === 30)) say.push('今日はお客さま感謝デー');
   if (!say.length) say.push('急ぎのものはないよ');
+  say.push('今日の分は見ておいたよ', 'ぼくをタップすると話すよ');
+  sayList = say;
   const wk = Array.from({ length: 7 }, (_, i) => {
     const o = T() + i, x = day(o);
     const due = m.filter((c) => started(c) && keyOf(c) === o).length;
     const dots = Array.from({ length: Math.min(3, due) }, () => `<i class="${i <= 1 ? 'h' : ''}"></i>`).join('');
     return `<div class="${i ? '' : 't'}">${W[x.getDay()]}<span class="d num">${x.getDate()}</span><span class="dots">${dots}</span></div>`;
   }).join('');
-  return `<div class="top"><img class="chara" src="img/chara.webp" alt=""><p class="dt">${fmt(T())}</p><p class="bub">${say.map((x) => `<span>${x}</span>`).join('')}</p>
+  return `<div class="top">${cs('idle', urgent.length ? 'wave' : '', 'chara')}<p class="dt">${fmt(T())}</p><p class="bub" id="bub"><span>${say[sayIdx % say.length]}</span></p><p class="pill"><i></i>各社と${esc(st.city || 'お住まいの街')}を確認ずみ</p>
     <p class="tot"><span class="num">${m.length}</span>件のお得があなた向け</p>
     <div class="wk" aria-label="この7日の締め切り">${wk}</div></div>`;
 }
@@ -502,6 +528,9 @@ function tabs() {
 }
 
 let lastRoute = '';
+const routeKey = () => st.r.n + (st.r.id || '') + (ov || '');
+addEventListener('chara-ready', () => Chara.sync(routeKey()));
+const cplay = (n) => window.Chara && Chara.play(n);
 function render() {
   timers.forEach(clearTimeout); timers = [];
   const v = $('v'); const r = st.r.n; const keep = lastRoute === r + (st.r.id || '') ? v.scrollTop : 0;
@@ -509,9 +538,10 @@ function render() {
   v.scrollTop = keep; lastRoute = r + (st.r.id || '');
   $('dd').textContent = st.shift ? `+${st.shift}日の世界` : '';
   tabs(); overlay(); fresh = null; save();
+  if (window.Chara) Chara.sync(routeKey());
   if (r === 'O6') {
     timers.push(setTimeout(() => { const b = $('bar'); if (b) b.style.width = '100%'; }, 30));
-    [0, 1, 2, 3].forEach((i) => timers.push(setTimeout(() => { const li = $('s' + i); if (!li) return; li.classList.add('on'); if (i) $('s' + (i - 1)).classList.add('done'); }, i * 750)));
+    [0, 1, 2, 3].forEach((i) => timers.push(setTimeout(() => { const li = $('s' + i); if (!li) return; li.classList.add('on'); if (i) $('s' + (i - 1)).classList.add('done'); const pl = $('pill'); if (pl) pl.lastChild.textContent = li.textContent; }, i * 750)));
     timers.push(setTimeout(() => { $('s3').classList.add('done'); }, 2900));
     timers.push(setTimeout(() => go('O7'), 3200));
   }
@@ -520,18 +550,18 @@ function go(n, extra) { st.r = Object.assign({ n }, extra || {}); render(); }
 
 const act = {
   go: (v) => go(v),
-  wal: (v) => { const i = st.wallet.indexOf(v); i < 0 ? st.wallet.push(v) : st.wallet.splice(i, 1); render(); },
+  wal: (v) => { const n0 = mine().length; const i = st.wallet.indexOf(v); i < 0 ? st.wallet.push(v) : st.wallet.splice(i, 1); render(); cplay(mine().length > n0 ? 'joy' : 'nod'); },
   pref: (v) => { if (st.pref !== v) { st.pref = v; st.city = null; } render(); },
-  city: (v) => { st.city = v; render(); },
+  city: (v) => { const n0 = mine().length; st.city = v; render(); cplay(mine().length > n0 ? 'joy' : 'nod'); },
   ob8: (v) => { st.entered.push(v); fresh = v; go('O8done', { id: v }); },
   home: () => { st.tab = 'H'; go('H'); },
   tab: (v) => { st.tab = v; go(v); },
   filter: (v) => { st.filter = v; render(); },
   open: (v) => go('D', { id: v, from: st.r.n === 'D' ? st.r.from : st.r.n }),
   back: () => go(st.r.from || st.tab),
-  enter: (v) => { st.entered.push(v); fresh = v; render(); },
+  enter: (v) => { st.entered.push(v); fresh = v; render(); window.Chara && Chara.celebrate('エントリー済みにしました'); },
   unenter: (v) => { st.entered = st.entered.filter((x) => x !== v); render(); },
-  tick: (v, el) => { const row = el.closest('.todo'); el.outerHTML = '<span class="cb"><span class="mst new">済</span></span>'; row.style.pointerEvents = 'none'; setTimeout(() => { st.entered.push(v); render(); }, 650); },
+  tick: (v, el) => { const row = el.closest('.todo'); el.outerHTML = '<span class="cb"><span class="mst new">済</span></span>'; row.style.pointerEvents = 'none'; setTimeout(() => { st.entered.push(v); render(); cplay('joy'); }, 650); },
   askyes: () => { ov = 'os'; overlay(); },
   askno: () => { st.notify.declined = T(); render(); },
   osyes: () => { st.notify.asked = true; st.notify.enabled = true; ov = 'sheet'; render(); },
@@ -550,6 +580,7 @@ const act = {
   reset: () => { st = init(); ov = null; go('O1'); }
 };
 $('app').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; act[b.dataset.a](b.dataset.v, b); });
+$('app').addEventListener('chara-tap', () => { const b = $('bub'); if (!b || !sayList.length) return; sayIdx++; b.style.opacity = 0; setTimeout(() => { b.firstChild.innerHTML = sayList[sayIdx % sayList.length]; b.style.opacity = 1; }, 150); });
 $('app').addEventListener('change', (e) => { if (e.target.id === 'ntime') { st.notify.time = e.target.value; save(); } });
 render();
 }
