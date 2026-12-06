@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>お得通知 モック</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE  everyday app: quiet white pages, one loud price tag per screen
-   IDEA   a supermarket's yellow sale tag + a city-hall stamp for "done"
-   PICTURE the app itself in a phone; the tag (today band, counter, detail tag) and the red stamp
-   COLOUR white / sumi ink, tag yellow #ffd400, vermilion only for urgent and done
-   TYPE   Hiragino Sans / Noto Sans JP + Archivo 800 wdth 75 for every number
-   LAYOUT phone: the app fills the screen; wider: phone frame on a yellow field with a short note */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f3f2ee);--sub:light-dark(#6b6b6b,#a3a29c);--line:light-dark(#e7e5df,#2b2b2b);--face:light-dark(#f4f3ef,#1c1c1c);--tag:#ffd400;--red:light-dark(#e5141f,#ff4a4f);--inv:light-dark(#fff,#121212)}
+/* VOICE  a friend who checks the mail for you: light, kind, a little playful
+   IDEA   a morning walk with the character; deals are small colored tiles you can see at a glance
+   PICTURE the character waving on a sky field, a 7-day strip of dots, tiles colored by kind of payment
+   COLOUR airy grey-blue ground, white cards, sky field once per screen, four pastel kinds, coral only for urgent
+   TYPE   Zen Maru Gothic for numbers and titles, Hiragino / Noto Sans JP for text
+   LAYOUT phone: the app fills the screen; wider: phone frame on the sky field with a short note */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0f1116);--card:light-dark(#fff,#181b22);--ink:light-dark(#171a21,#eef0f5);--sub:light-dark(#687080,#99a0ae);--line:light-dark(#e3e7ef,#262a33);--face:light-dark(#e9edf5,#1f232c);--tag:light-dark(#cfe3ff,#1c2d48);--red:light-dark(#e2483d,#ff6b5e);--inv:light-dark(#fff,#0f1116);
+--k-card:light-dark(#dce8ff,#1d2a44);--k-card-i:light-dark(#2f5fd0,#9dbaff);--k-qr:light-dark(#d6f2e3,#163426);--k-qr-i:light-dark(#1e7a50,#7fd6aa);--k-point:light-dark(#ffe5d2,#3a2618);--k-point-i:light-dark(#b9581a,#ffb27a);--k-city:light-dark(#fff0b0,#352d10);--k-city-i:light-dark(#8a6a00,#f0cc55)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -22,22 +23,23 @@ button,select{font:inherit;color:inherit;background:none;border:0;padding:0;curs
 a{color:inherit}
 h1,h2,h3,p{margin:0}
 h1,h2,.ttl,.big{word-break:auto-phrase}
-.num{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;line-height:1;letter-spacing:-.01em}
+.num,h1,h2{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+.num{font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .stage{height:100%;display:flex;align-items:center;justify-content:center}
 .app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 .note{display:none}
 .sb{display:none}
-.dummy{flex:none;display:flex;justify-content:space-between;gap:8px;padding:3px 16px;padding-top:max(3px,env(safe-area-inset-top));background:#111;color:var(--tag);font-size:13px;line-height:1.5}
+.dummy{flex:none;display:flex;justify-content:space-between;gap:8px;padding:3px 16px;padding-top:max(3px,env(safe-area-inset-top));background:var(--ink);color:var(--inv);font-size:13px;line-height:1.5}
 .view{flex:1;overflow-y:auto;overscroll-behavior:contain}
 @media(min-width:560px){
-body{background:var(--tag);color:#111}
+body{background:#cfe3ff;color:#171a21}
 .stage{padding:24px;gap:56px}
-.app{width:390px;height:min(844px,calc(100% - 48px));border:11px solid #111;border-radius:48px;color:var(--ink)}
+.app{width:390px;height:min(844px,calc(100% - 48px));border:11px solid #171a21;border-radius:48px;color:var(--ink)}
 .sb{display:flex;flex:none;justify-content:space-between;align-items:center;padding:12px 28px 4px;font-weight:700;font-size:15px}
 .sb svg{width:64px;height:12px;fill:currentColor}
 .dummy{padding-top:3px}
 }
-@media(min-width:900px){.note{display:block;width:250px;color:#111}.note h1{font-size:32px;line-height:1.1;margin-bottom:14px}.note p{margin-bottom:10px}}
+@media(min-width:900px){.note{display:block;width:250px;color:#171a21}.note h1{font-size:32px;line-height:1.1;margin-bottom:14px}.note p{margin-bottom:10px}}
 .hd{padding:16px 16px 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .hd small{display:block;color:var(--sub);font-size:13px}
 .hd h1{font-size:30px;line-height:1.15;font-weight:700}
@@ -45,19 +47,54 @@ body{background:var(--tag);color:#111}
 .hd .cnt .num{font-size:28px;color:var(--ink);margin-right:2px}
 .back{display:flex;align-items:center;gap:2px;height:44px;padding:0 10px;font-size:16px}
 .back svg,.chev{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--card)}
 .tabs button{position:relative;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--sub)}
 .tabs button[aria-current=page]{color:var(--ink);font-weight:700}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs .bd{position:absolute;top:5px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:13px;line-height:18px;min-width:18px;padding:0 5px;border-radius:9px;font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 16px 0;padding:4px;border-radius:12px;background:var(--face)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:24px 16px 0;padding:4px;border-radius:14px;background:var(--face)}
 .seg button{height:36px;border-radius:8px;font-size:14px;color:var(--sub);transition:background-color .15s cubic-bezier(.22,1,.36,1),color .15s cubic-bezier(.22,1,.36,1)}
-.seg button[aria-pressed=true]{background:light-dark(#fff,#2b2b2b);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.today{background:var(--tag);color:#111;padding:16px}
-.today small{display:block;font-size:13px}
-.today .big{font-size:20px;font-weight:700;line-height:1.4;margin-top:4px}
-.today .big .num{font-size:32px;margin:0 2px}
-.today .also{font-size:13px;margin-top:4px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.top{position:relative;background:var(--tag);color:light-dark(#171a21,#eef0f5);padding:16px 16px 20px;border-radius:0 0 28px 28px;overflow:hidden}
+.top .dt{font-size:13px;opacity:.75}
+.top .chara{position:absolute;right:-6px;top:20px;width:136px;pointer-events:none}
+.bub{position:relative;max-width:220px;margin-top:12px;background:var(--card);border-radius:20px;padding:12px 16px;font-size:16px;font-weight:500;line-height:1.5;box-shadow:0 4px 16px rgba(30,60,120,.08)}
+.bub::after{content:"";position:absolute;right:-8px;top:24px;border:8px solid transparent;border-left-color:var(--card);border-right:0}
+.bub span{display:block;white-space:nowrap}
+.bub b{font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+.tot{display:flex;align-items:baseline;gap:4px;margin-top:16px;font-size:14px}
+.tot .num{font-size:48px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;background:var(--card);border-radius:20px;padding:12px 8px}
+.wk div{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.wk .d{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:15px;color:var(--ink)}
+.wk .t .d{background:var(--ink);color:var(--inv)}
+.wk .dots{display:flex;gap:3px;height:6px}
+.wk .dots i{width:6px;height:6px;border-radius:50%;background:var(--sub)}
+.wk .dots i.h{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:164px;padding:14px;border-radius:20px;background:var(--card);text-align:left;box-shadow:0 1px 2px rgba(20,30,60,.05);transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.tile:active{transform:scale(.97)}
+.tile .hd2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kind{display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+.kind svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k-card{background:var(--k-card);color:var(--k-card-i)}.k-qr{background:var(--k-qr);color:var(--k-qr-i)}.k-point{background:var(--k-point);color:var(--k-point-i)}.k-city{background:var(--k-city);color:var(--k-city-i)}
+.dl2{font-size:13px;color:var(--sub);white-space:nowrap;padding-top:2px}
+.dl2 .num{font-size:20px;color:var(--ink);margin:0 1px}
+.dl2.hot{color:var(--red);font-weight:700}
+.tile .rate{margin-top:auto;flex-wrap:nowrap;white-space:nowrap}
+.tile .rate .p{width:auto;margin-right:2px}
+.tile .rate .n{font-size:40px}
+.tile .rate .u{font-size:16px}
+.tile .pn{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meter{height:6px;border-radius:3px;background:var(--face);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:currentColor}
+.tile .done{position:absolute;right:12px;bottom:40px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--k-qr-i);color:var(--inv)}
+.tile .done svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}
+.tile.soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tile.soon .rate{color:var(--sub)}
+.sec2h{display:flex;justify-content:space-between;align-items:baseline;padding:28px 20px 12px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:18px}
+.sec2h span:last-child{font-family:inherit;font-size:13px;font-weight:500;color:var(--sub)}
+.chara-e{display:block;width:120px;margin:8px auto 12px}
 .sec{padding:32px 16px 8px;font-size:13px;color:var(--sub);font-weight:500;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
 .row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:80px;padding:16px;border-bottom:1px solid var(--line);text-align:left;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
 .row:active{background:var(--face)}
@@ -108,7 +145,7 @@ body{background:var(--tag);color:#111}
 .prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:1;margin-left:16px}
 .prog i{height:4px;border-radius:2px;background:var(--line)}
 .prog i.on{background:var(--ink)}
-.ob h2{font-size:26px;line-height:1.3;font-weight:800;margin:10px 0 6px;text-wrap:balance}
+.ob h2{font-size:26px;line-height:1.3;font-weight:700;margin:10px 0 6px;text-wrap:balance}
 .ob .lead{color:var(--sub)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 12px;border-radius:10px;background:var(--face);text-align:left;font-weight:600;line-height:1.35;box-shadow:inset 0 0 0 1.5px transparent}
@@ -121,6 +158,7 @@ body{background:var(--tag);color:#111}
 .counter .num{font-size:36px;margin-right:2px}
 .found{margin-top:14px;font-weight:700}
 .hero{background:var(--tag);color:#111;padding:20px 16px 26px}
+.hchara{display:block;width:120px;margin:0 0 12px auto}
 .icon{width:56px;height:56px;border-radius:14px;background:#111;color:var(--tag);display:grid;place-items:center;font-weight:900;font-size:30px;font-family:"Noto Sans JP",sans-serif;margin-bottom:28px}
 .hero h2{font-size:30px;line-height:1.25;margin:0 0 10px}
 .losses{list-style:none;margin:6px 0 0;padding:0}
@@ -300,7 +338,7 @@ function cityPicker() {
 }
 
 const S = {
-  O1: () => `<div class="ob"><div class="hero"><div class="icon">得</div><h2>動かないと損する<br>お得だけ、知らせます。</h2><p>持っている決済と住んでいる街に合わせて、エントリーや締め切りを見張ります。</p></div>
+  O1: () => `<div class="ob"><div class="hero"><img class="hchara" src="img/chara.webp" alt=""><h2>動かないと損する<br>お得だけ、知らせます。</h2><p>持っている決済と住んでいる街に合わせて、エントリーや締め切りを見張ります。</p></div>
     <div class="body"><ul class="losses"><li>エントリーを忘れて、還元されなかった<span>エントリー必須のキャンペーンは少なくありません</span></li><li>住んでいる市の還元を、終わってから知った<span>自治体の還元は最大20〜30%のことも</span></li><li>期間限定のお得が、いつの間にか終わっていた<span>締め切りの前日にお知らせします</span></li></ul>
     <p class="priv">保存するのは、持っている決済の種類と市区町村だけです。カード番号や利用明細は聞きません。</p></div>
     <div class="foot"><button class="btn pri" data-a="go" data-v="O2">はじめる</button></div></div>`,
@@ -330,15 +368,14 @@ const S = {
     const list = m.filter((c) => f === 'all' || (f === 'entry' ? c.entry : !!c.city));
     const now = list.filter(started).sort((a, b) => keyOf(a) - keyOf(b));
     const soon = list.filter((c) => !started(c)).sort((a, b) => a.s - b.s);
-    let h = `<div class="hd"><h1>あなた向け</h1><span class="cnt"><span class="num">${m.length}</span>件</span></div>`;
-    h += askCard() + today(m);
+    let h = top(m) + askCard();
     if (st.notify.asked && !st.notify.enabled) h += '<button class="off" data-a="tab" data-v="S">通知はオフです。設定から変えられます</button>';
     h += `<div class="seg">${[['all', 'すべて'], ['entry', 'エントリー必須'], ['city', '自治体']].map(([k, l]) => `<button data-a="filter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
-    if (!m.length) return h + `<div class="empty"><h3>今あなたに当てはまるお得はありません</h3><p>持っている決済を見直すと、見つかるかもしれません。</p><button class="btn sec2" data-a="ew">財布を見直す</button></div>`;
+    if (!m.length) return h + `<div class="empty"><img class="chara-e" src="img/chara.webp" alt=""><h3>今あなたに当てはまるお得はありません</h3><p>持っている決済を見直すと、見つかるかもしれません。</p><button class="btn sec2" data-a="ew">財布を見直す</button></div>`;
     if (!now.length && !soon.length) h += `<div class="empty"><p>${f === 'city' ? `${esc(st.city)}の還元は、今はありません。` : '該当するものはありません。'}</p></div>`;
-    if (now.length) h += `<p class="sec"><span>開催中</span><span>${now.length}件</span></p>${now.map(row).join('')}`;
-    if (soon.length) h += `<p class="sec"><span>まもなく開始</span><span>${soon.length}件</span></p>${soon.map(row).join('')}`;
-    return h + '<p class="fine">還元率・期間・条件は、各キャンペーンの公式ページで確認してください。</p>';
+    if (now.length) h += `<p class="sec2h"><span>開催中</span><span>${now.length}件</span></p><div class="grid">${now.map(tile).join('')}</div>`;
+    if (soon.length) h += `<p class="sec2h"><span>まもなく開始</span><span>${soon.length}件</span></p><div class="grid">${soon.map(tile).join('')}</div>`;
+    return h + '<p class="fine" style="margin-top:16px">還元率・期間・条件は、各キャンペーンの公式ページで確認してください。</p>';
   },
   C: () => {
     const td = todos();
@@ -379,17 +416,40 @@ const S = {
 function tag(c) {
   return `<div class="tagc"><span class="prov">${esc(c.provider)}</span>${rateHTML(c.rate)}<h2>${esc(c.title)}</h2>${isIn(c) ? `<span class="stamp${fresh === c.id ? ' new' : ''}">済</span>` : ''}</div>`;
 }
-function today(m) {
+const KIND = { card: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>', qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6M17 18h0"/>', point: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/>', city: '<path d="M4 20V9l5-3 5 3v11M14 20V12h6v8M3 20h18M7 12h4M7 16h4"/>' };
+function kindOf(c) {
+  if (c.city) return 'city';
+  for (const k of ['card', 'qr', 'point']) if (c.pay.some((p) => M.wallets[k].includes(p) && st.wallet.includes(p))) return k;
+  return 'card';
+}
+function tile(c) {
+  const k = kindOf(c); let d, frac = 0;
+  if (!started(c)) d = `<span class="dl2"><span class="num">${c.s - T()}</span>日後</span>`;
+  else {
+    const n = keyOf(c) - T(); frac = Math.max(0.04, Math.min(1, n / Math.max(1, keyOf(c) - c.s)));
+    d = n <= 1 ? `<span class="dl2 hot">${n === 0 ? '今日' : '明日'}まで</span>` : `<span class="dl2">あと<span class="num">${n}</span>日</span>`;
+  }
+  return `<button class="tile${started(c) ? '' : ' soon'}" data-a="open" data-v="${c.id}"><span class="hd2"><span class="kind k-${k}"><svg viewBox="0 0 24 24">${KIND[k]}</svg></span>${d}</span>${rateHTML(c.rate)}<span class="pn">${esc(c.provider)}</span><span class="meter" style="color:var(--k-${k}-i)"><i style="width:${Math.round(frac * 100)}%"></i></span>${isIn(c) ? `<span class="done" aria-label="エントリー済み">${check}</span>` : ''}</button>`;
+}
+function top(m) {
   const d = day(T()).getDate(); const has = (w) => st.wallet.includes(w);
-  let big = '';
+  const urgent = m.filter((c) => started(c) && keyOf(c) - T() <= 1);
+  const say = [];
+  if (urgent.length) say.push(`急ぎのお得が<b>${urgent.length}</b>つあるよ`);
   if (has('楽天カード') || has('楽天ペイ') || has('楽天ポイント')) {
-    if (d % 5 === 0) big = '今日は5と0のつく日です';
-    else { let k = 1; while (day(T() + k).getDate() % 5) k++; big = `次の5と0のつく日まで<span class="num">${k}</span>日`; }
-  } else if (has('イオンカード') && (d === 20 || d === 30)) big = '今日はお客さま感謝デーです';
-  const urgent = m.filter((c) => started(c) && keyOf(c) - T() <= 1).sort((a, b) => keyOf(a) - keyOf(b));
-  const u = urgent.length ? `今日・明日までが<span class="num">${urgent.length}</span>件` : '';
-  const also = big && u ? `<p class="also">今日・明日までが${urgent.length}件あります</p>` : '';
-  return `<div class="today"><small>${fmt(T())}</small><p class="big">${big || u || '今日が締め切りのものはありません'}</p>${also}</div>`;
+    if (d % 5 === 0) say.push('今日は5と0のつく日');
+    else { let k = 1; while (day(T() + k).getDate() % 5) k++; say.push(`5と0の日まで、あと<b>${k}</b>日`); }
+  } else if (has('イオンカード') && (d === 20 || d === 30)) say.push('今日はお客さま感謝デー');
+  if (!say.length) say.push('急ぎのものはないよ');
+  const wk = Array.from({ length: 7 }, (_, i) => {
+    const o = T() + i, x = day(o);
+    const due = m.filter((c) => started(c) && keyOf(c) === o).length;
+    const dots = Array.from({ length: Math.min(3, due) }, () => `<i class="${i <= 1 ? 'h' : ''}"></i>`).join('');
+    return `<div class="${i ? '' : 't'}">${W[x.getDay()]}<span class="d num">${x.getDate()}</span><span class="dots">${dots}</span></div>`;
+  }).join('');
+  return `<div class="top"><img class="chara" src="img/chara.webp" alt=""><p class="dt">${fmt(T())}</p><p class="bub">${say.map((x) => `<span>${x}</span>`).join('')}</p>
+    <p class="tot"><span class="num">${m.length}</span>件のお得があなた向け</p>
+    <div class="wk" aria-label="この7日の締め切り">${wk}</div></div>`;
 }
 function askTarget() {
   const n = st.notify;
