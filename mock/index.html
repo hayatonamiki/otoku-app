@@ -38,10 +38,11 @@ body{background:var(--tag);color:#111}
 .dummy{padding-top:3px}
 }
 @media(min-width:900px){.note{display:block;width:250px;color:#111}.note h1{font-size:32px;line-height:1.1;margin-bottom:14px}.note p{margin-bottom:10px}}
-.hd{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hd{padding:16px 16px 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .hd small{display:block;color:var(--sub);font-size:13px}
-.hd h1{font-size:30px;line-height:1.15;font-weight:800}
+.hd h1{font-size:30px;line-height:1.15;font-weight:700}
 .hd .cnt{color:var(--sub);font-size:13px;white-space:nowrap;padding-bottom:4px}
+.hd .cnt .num{font-size:28px;color:var(--ink);margin-right:2px}
 .back{display:flex;align-items:center;gap:2px;height:44px;padding:0 10px;font-size:16px}
 .back svg,.chev{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
@@ -49,34 +50,38 @@ body{background:var(--tag);color:#111}
 .tabs button[aria-current=page]{color:var(--ink);font-weight:700}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs .bd{position:absolute;top:5px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:13px;line-height:18px;min-width:18px;padding:0 5px;border-radius:9px;font-weight:700}
-.seg{display:flex;gap:8px;padding:4px 16px 10px;overflow-x:auto}
-.seg button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
-.today{background:var(--tag);color:#111;padding:14px 16px 16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 16px 0;padding:4px;border-radius:12px;background:var(--face)}
+.seg button{height:36px;border-radius:8px;font-size:14px;color:var(--sub);transition:background-color .15s cubic-bezier(.22,1,.36,1),color .15s cubic-bezier(.22,1,.36,1)}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#2b2b2b);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.today{background:var(--tag);color:#111;padding:16px}
 .today small{display:block;font-size:13px}
-.today .big{font-size:20px;font-weight:800;line-height:1.35;margin:2px 0 6px}
-.today .big .num{font-size:30px;margin:0 2px}
-.today ul{list-style:none;margin:0;padding:0}
-.today li{display:flex;gap:10px;padding:6px 0;border-top:1px solid rgba(0,0,0,.16);font-size:14px}
-.today li b{flex:none;white-space:nowrap}
-.sec{padding:20px 16px 6px;font-size:13px;color:var(--sub);font-weight:700;display:flex;justify-content:space-between}
-.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+.today .big{font-size:20px;font-weight:700;line-height:1.4;margin-top:4px}
+.today .big .num{font-size:32px;margin:0 2px}
+.today .also{font-size:13px;margin-top:4px}
+.sec{padding:32px 16px 8px;font-size:13px;color:var(--sub);font-weight:500;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:80px;padding:16px;border-bottom:1px solid var(--line);text-align:left;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
+.row:active{background:var(--face)}
+.row .pv{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;line-height:1.4}
+.row .pv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .mst{flex:none}
+.row.soon .rate,.row.soon .pv,.row.soon .left{color:var(--sub)}
 .rate{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1px}
 .rate .p{width:100%;font-size:13px;color:var(--sub);line-height:1.3}
+.row .rate{flex-wrap:nowrap;white-space:nowrap}
+.row .rate .p{width:auto;margin-right:2px}
 .rate .n{font-size:30px}
+.row .rate .n{font-size:34px}
 .rate .u{font-size:13px;font-weight:700}
+.row .rate .u{font-size:15px}
 .prov{font-size:13px;color:var(--sub);line-height:1.4}
 .ttl{font-size:15px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bds{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
-.bdg{font-size:13px;line-height:20px;padding:0 6px;border-radius:4px;white-space:nowrap}
-.b-e{background:var(--ink);color:var(--inv)}
-.b-c{box-shadow:inset 0 0 0 1px var(--ink)}
-.rep{font-size:13px;color:var(--sub)}
 .left{text-align:right;white-space:nowrap}
 .left small{display:block;font-size:13px;color:var(--sub);line-height:1.3}
 .left .num{font-size:28px}
 .left .u{font-size:13px;font-weight:700;margin-left:1px}
-.left .jp{font-size:19px;font-weight:900;line-height:1.2}
+.left .jp{font-size:20px;font-weight:700;line-height:1.2}
+.left .pre{font-size:13px;color:var(--sub);margin-right:2px}
+.left.hot .pre{color:var(--red)}
 .left.hot,.left.hot small{color:var(--red)}
 .mst{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--red);border-radius:50%;color:var(--red);font-weight:900;font-size:14px;transform:rotate(-12deg);box-shadow:inset 0 0 0 1.5px var(--bg),inset 0 0 0 3px var(--red);line-height:1}
 .stamp{position:absolute;right:16px;top:14px;width:72px;height:72px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;font-weight:900;font-size:32px;transform:rotate(-12deg);box-shadow:inset 0 0 0 2px var(--tag),inset 0 0 0 4px var(--red);font-family:"Noto Sans JP",sans-serif}
@@ -267,15 +272,13 @@ function leftHTML(c) {
   if (n <= 1) return `<span class="left hot"><small>${lbl}</small><span class="jp">${n === 0 ? '今日' : '明日'}</span></span>`;
   return `<span class="left"><small>${lbl}まで</small><span class="num">${n}</span><span class="u">日</span></span>`;
 }
-function badges(c) {
-  let b = '';
-  if (isIn(c)) b += `<span class="mst${fresh === c.id ? ' new' : ''}">済</span>`;
-  else if (c.entry) b += '<span class="bdg b-e">要エントリー</span>';
-  if (c.city) b += '<span class="bdg b-c">自治体</span>';
-  if (c.repeat) b += `<span class="rep">${esc(c.repeat)}</span>`;
-  return b ? `<span class="bds">${b}</span>` : '';
+function daysHTML(c) {
+  if (!started(c)) return `<span class="left"><span class="num">${c.s - T()}</span><span class="u">日後</span></span>`;
+  const n = keyOf(c) - T();
+  if (n <= 1) return `<span class="left hot"><span class="jp">${n === 0 ? '今日' : '明日'}</span><span class="u">まで</span></span>`;
+  return `<span class="left"><span class="pre">あと</span><span class="num">${n}</span><span class="u">日</span></span>`;
 }
-const row = (c) => `<button class="row" data-a="open" data-v="${c.id}">${rateHTML(c.rate)}<span><span class="prov">${esc(c.provider)}</span><span class="ttl">${esc(c.title)}</span>${badges(c)}</span>${leftHTML(c)}</button>`;
+const row = (c) => `<button class="row${started(c) ? '' : ' soon'}" data-a="open" data-v="${c.id}">${rateHTML(c.rate)}<span class="pv"><span>${esc(c.provider)}</span>${isIn(c) ? `<i class="mst${fresh === c.id ? ' new' : ''}">済</i>` : ''}</span>${daysHTML(c)}</button>`;
 
 function obTop(step, back) {
   const bars = Array.from({ length: 6 }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('');
@@ -327,7 +330,7 @@ const S = {
     const list = m.filter((c) => f === 'all' || (f === 'entry' ? c.entry : !!c.city));
     const now = list.filter(started).sort((a, b) => keyOf(a) - keyOf(b));
     const soon = list.filter((c) => !started(c)).sort((a, b) => a.s - b.s);
-    let h = `<div class="hd"><div><small>${fmt(T())}</small><h1>あなた向け</h1></div><span class="cnt">${m.length}件</span></div>`;
+    let h = `<div class="hd"><h1>あなた向け</h1><span class="cnt"><span class="num">${m.length}</span>件</span></div>`;
     h += askCard() + today(m);
     if (st.notify.asked && !st.notify.enabled) h += '<button class="off" data-a="tab" data-v="S">通知はオフです。設定から変えられます</button>';
     h += `<div class="seg">${[['all', 'すべて'], ['entry', 'エントリー必須'], ['city', '自治体']].map(([k, l]) => `<button data-a="filter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
@@ -384,9 +387,9 @@ function today(m) {
     else { let k = 1; while (day(T() + k).getDate() % 5) k++; big = `次の5と0のつく日まで<span class="num">${k}</span>日`; }
   } else if (has('イオンカード') && (d === 20 || d === 30)) big = '今日はお客さま感謝デーです';
   const urgent = m.filter((c) => started(c) && keyOf(c) - T() <= 1).sort((a, b) => keyOf(a) - keyOf(b));
-  if (!big) big = urgent.length ? `急ぎのものが${urgent.length}件あります` : '今日が締め切りのものはありません';
-  const li = urgent.map((c) => `<li><b>${keyOf(c) === T() ? '今日まで' : '明日まで'}</b><span>${esc(c.provider)} ${esc(c.title)}</span></li>`).join('');
-  return `<div class="today"><small>今日 ${fmt(T())}</small><p class="big">${big}</p>${li ? `<ul>${li}</ul>` : ''}</div>`;
+  const u = urgent.length ? `今日・明日までが<span class="num">${urgent.length}</span>件` : '';
+  const also = big && u ? `<p class="also">今日・明日までが${urgent.length}件あります</p>` : '';
+  return `<div class="today"><small>${fmt(T())}</small><p class="big">${big || u || '今日が締め切りのものはありません'}</p>${also}</div>`;
 }
 function askTarget() {
   const n = st.notify;
