@@ -72,27 +72,27 @@ body{background:#cfe3ff;color:#171a21}
 .wk .dots{display:flex;gap:3px;height:6px}
 .wk .dots i{width:6px;height:6px;border-radius:50%;background:var(--sub)}
 .wk .dots i.h{background:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
-.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:164px;padding:14px;border-radius:20px;background:var(--card);text-align:left;box-shadow:0 1px 2px rgba(20,30,60,.05);transition:transform .15s cubic-bezier(.22,1,.36,1)}
-.tile:active{transform:scale(.97)}
-.tile .hd2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.kind{display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
-.kind svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.k-card{background:var(--k-card);color:var(--k-card-i)}.k-qr{background:var(--k-qr);color:var(--k-qr-i)}.k-point{background:var(--k-point);color:var(--k-point-i)}.k-city{background:var(--k-city);color:var(--k-city-i)}
-.dl2{font-size:13px;color:var(--sub);white-space:nowrap;padding-top:2px}
-.dl2 .num{font-size:20px;color:var(--ink);margin:0 1px}
-.dl2.hot{color:var(--red);font-weight:700}
-.tile .rate{margin-top:auto;flex-wrap:nowrap;white-space:nowrap}
-.tile .rate .p{width:auto;margin-right:2px}
-.tile .rate .n{font-size:40px}
-.tile .rate .u{font-size:16px}
-.tile .pn{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.meter{height:6px;border-radius:3px;background:var(--face);overflow:hidden}
-.meter i{display:block;height:100%;border-radius:3px;background:currentColor}
-.tile .done{position:absolute;right:12px;bottom:40px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--k-qr-i);color:var(--inv)}
-.tile .done svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}
-.tile.soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
-.tile.soon .rate{color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:0 16px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;scroll-padding:16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:none;width:248px;scroll-snap-align:start}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.card:active{transform:scale(.97)}
+.th{position:relative;display:block;aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.rail .th{aspect-ratio:16/10}
+.th svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;left:10px;top:10px;display:inline-flex;align-items:baseline;gap:1px;height:30px;padding:0 10px;border-radius:15px;background:rgba(255,255,255,.92);color:#171a21;font-size:12px;line-height:30px;white-space:nowrap}
+.chip .num{font-size:18px;line-height:30px;margin:0 1px}
+.th .done{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1e7a50;color:#fff}
+.th .done svg{position:static;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3}
+.card .ct{font-size:15px;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:auto-phrase}
+.card .cm{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-4px;font-size:12px;color:var(--sub)}
+.card .cm .pv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd{flex:none;white-space:nowrap}
+.dd.hot{color:var(--red);font-weight:700}
+.card.soon .th{opacity:.55;filter:saturate(.6)}
+:root[data-theme=dark] .th svg{filter:brightness(.88)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .th svg{filter:brightness(.88)}}
 .sec2h{display:flex;justify-content:space-between;align-items:baseline;padding:28px 20px 12px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:18px}
 .sec2h span:last-child{font-family:inherit;font-size:13px;font-weight:500;color:var(--sub)}
 .cs{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -200,13 +200,16 @@ body{background:#cfe3ff;color:#171a21}
 .stats div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .stats .num{font-size:28px}
 .list0{margin:0 -16px}
-.tagw{margin:20px -16px 0}
-.tagc{position:relative;margin:4px 16px 0;background:var(--tag);color:#111;padding:18px 18px 18px 48px;clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%);border-radius:0 10px 10px 0}
-.tagc::before{content:"";position:absolute;left:20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg)}
-.tagc .prov{color:#111}
-.tagc .rate .p,.tagc .rate .u{color:#111;font-size:16px}
-.tagc .rate .n{font-size:68px}
-.tagc h2{font-size:18px;line-height:1.4;margin-top:6px;padding-right:8px}
+.tagw{margin:20px 0 0}
+.dh{position:relative;margin:0 16px}
+.dh .th{aspect-ratio:16/10;border-radius:24px}
+.dh .chip{height:36px;line-height:36px;padding:0 14px;border-radius:18px;font-size:14px}
+.dh .chip .num{font-size:24px;line-height:36px}
+.dh .stamp{top:auto;bottom:-14px;right:12px;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 4px var(--red);background:var(--bg)}
+.dt2{margin:16px 16px 4px}
+.dt2 .prov{display:block;margin-bottom:2px}
+.dt2 h2{font-size:22px;line-height:1.35;font-weight:700}
+.tagw .dh,.tagw .dt2{margin-left:0;margin-right:0}
 .dl{margin:8px 16px 0;padding:0}
 .dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .dl dt{color:var(--sub);font-size:14px}
@@ -287,6 +290,7 @@ details summary::-webkit-details-marker{display:none}
   </div>
 </div>
 <script src="data.js"></script>
+<script src="thumbs.js"></script>
 <script type="module" src="chara.js"></script>
 <script>
 {
@@ -395,8 +399,10 @@ const S = {
     h += `<div class="seg">${[['all', 'すべて'], ['entry', 'エントリー必須'], ['city', '自治体']].map(([k, l]) => `<button data-a="filter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
     if (!m.length) return h + `<div class="empty">${cs('rest', '', 'chara-e')}<h3>今あなたに当てはまるお得はありません</h3><p>持っている決済を見直すと、見つかるかもしれません。</p><button class="btn sec2" data-a="ew">財布を見直す</button></div>`;
     if (!now.length && !soon.length) h += `<div class="empty"><p>${f === 'city' ? `${esc(st.city)}の還元は、今はありません。` : '該当するものはありません。'}</p></div>`;
-    if (now.length) h += `<p class="sec2h"><span>開催中</span><span>${now.length}件</span></p><div class="grid">${now.map(tile).join('')}</div>`;
-    if (soon.length) h += `<p class="sec2h"><span>まもなく開始</span><span>${soon.length}件</span></p><div class="grid">${soon.map(tile).join('')}</div>`;
+    const near = now.filter((c) => keyOf(c) - T() <= 6), rest = now.filter((c) => keyOf(c) - T() > 6);
+    if (near.length) h += `<p class="sec2h"><span>締め切りが近い</span><span>${near.length}件</span></p><div class="rail">${near.map(card).join('')}</div>`;
+    if (rest.length) h += `<p class="sec2h"><span>開催中</span><span>${rest.length}件</span></p><div class="grid">${rest.map(card).join('')}</div>`;
+    if (soon.length) h += `<p class="sec2h"><span>まもなく開始</span><span>${soon.length}件</span></p><div class="grid">${soon.map(card).join('')}</div>`;
     return h + '<p class="fine" style="margin-top:16px">還元率・期間・条件は、各キャンペーンの公式ページで確認してください。</p>';
   },
   C: () => {
@@ -436,23 +442,23 @@ const S = {
     <div class="foot"><button class="btn pri" data-a="tab" data-v="S" ${st.city ? '' : 'disabled'}>保存</button></div></div>`
 };
 
+function thumb(c, chip) {
+  const t = window.THUMB[c.theme] || window.THUMB.bag;
+  return `<span class="th" style="background:${t.bg}"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${t.svg}</svg>${chip ? `<span class="chip">${chipHTML(c.rate)}</span>` : ''}${isIn(c) && chip ? `<span class="done" aria-label="エントリー済み">${check}</span>` : ''}</span>`;
+}
+function chipHTML(r) {
+  const m = r.match(/^(最大)?([\d,.]+)(.*)$/);
+  return m ? `${m[1] || ''}<span class="num">${esc(m[2])}</span>${esc(m[3])}` : esc(r);
+}
 function tag(c) {
-  return `<div class="tagc"><span class="prov">${esc(c.provider)}</span>${rateHTML(c.rate)}<h2>${esc(c.title)}</h2>${isIn(c) ? `<span class="stamp${fresh === c.id ? ' new' : ''}">済</span>` : ''}</div>`;
+  return `<div class="dh">${thumb(c, true)}${isIn(c) ? `<span class="stamp${fresh === c.id ? ' new' : ''}">済</span>` : ''}</div><div class="dt2"><span class="prov">${esc(c.provider)}</span><h2>${esc(c.title)}</h2></div>`;
 }
-const KIND = { card: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/>', qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6M17 18h0"/>', point: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/>', city: '<path d="M4 20V9l5-3 5 3v11M14 20V12h6v8M3 20h18M7 12h4M7 16h4"/>' };
-function kindOf(c) {
-  if (c.city) return 'city';
-  for (const k of ['card', 'qr', 'point']) if (c.pay.some((p) => M.wallets[k].includes(p) && st.wallet.includes(p))) return k;
-  return 'card';
-}
-function tile(c) {
-  const k = kindOf(c); let d, frac = 0;
-  if (!started(c)) d = `<span class="dl2"><span class="num">${c.s - T()}</span>日後</span>`;
-  else {
-    const n = keyOf(c) - T(); frac = Math.max(0.04, Math.min(1, n / Math.max(1, keyOf(c) - c.s)));
-    d = n <= 1 ? `<span class="dl2 hot">${n === 0 ? '今日' : '明日'}まで</span>` : `<span class="dl2">あと<span class="num">${n}</span>日</span>`;
-  }
-  return `<button class="tile${started(c) ? '' : ' soon'}" data-a="open" data-v="${c.id}"><span class="hd2"><span class="kind k-${k}"><svg viewBox="0 0 24 24">${KIND[k]}</svg></span>${d}</span>${rateHTML(c.rate)}<span class="pn">${esc(c.provider)}</span><span class="meter" style="color:var(--k-${k}-i)"><i style="width:${Math.round(frac * 100)}%"></i></span>${isIn(c) ? `<span class="done" aria-label="エントリー済み">${check}</span>` : ''}</button>`;
+function card(c) {
+  let d;
+  if (!started(c)) d = `<span class="dd">${c.s - T()}日後に開始</span>`;
+  else { const n = keyOf(c) - T(); const w = entryOpen(c) ? '締切' : '終了';
+    d = n <= 1 ? `<span class="dd hot">${n === 0 ? '今日' : '明日'}${w}</span>` : `<span class="dd">あと${n}日</span>`; }
+  return `<button class="card${started(c) ? '' : ' soon'}" data-a="open" data-v="${c.id}">${thumb(c, true)}<span class="ct">${esc(c.title)}</span><span class="cm"><span class="pv">${esc(c.provider)}</span>${d}</span></button>`;
 }
 let sayList = [], sayIdx = 0;
 function top(m) {
