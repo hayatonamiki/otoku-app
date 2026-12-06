@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>お得通知 モック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday app: quiet white pages, one loud price tag per screen
+   IDEA   a supermarket's yellow sale tag + a city-hall stamp for "done"
+   PICTURE the app itself in a phone; the tag (today band, counter, detail tag) and the red stamp
+   COLOUR white / sumi ink, tag yellow #ffd400, vermilion only for urgent and done
+   TYPE   Hiragino Sans / Noto Sans JP + Archivo 800 wdth 75 for every number
+   LAYOUT phone: the app fills the screen; wider: phone frame on a yellow field with a short note */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f3f2ee);--sub:light-dark(#6b6b6b,#a3a29c);--line:light-dark(#e7e5df,#2b2b2b);--face:light-dark(#f4f3ef,#1c1c1c);--tag:#ffd400;--red:light-dark(#e5141f,#ff4a4f);--inv:light-dark(#fff,#121212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,.ttl,.big{word-break:auto-phrase}
+.num{font-family:Archivo,"Noto Sans JP",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75;line-height:1;letter-spacing:-.01em}
+.stage{height:100%;display:flex;align-items:center;justify-content:center}
+.app{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
+.note{display:none}
+.sb{display:none}
+.dummy{flex:none;display:flex;justify-content:space-between;gap:8px;padding:3px 16px;padding-top:max(3px,env(safe-area-inset-top));background:#111;color:var(--tag);font-size:13px;line-height:1.5}
+.view{flex:1;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:560px){
+body{background:var(--tag);color:#111}
+.stage{padding:24px;gap:56px}
+.app{width:390px;height:min(844px,calc(100% - 48px));border:11px solid #111;border-radius:48px;color:var(--ink)}
+.sb{display:flex;flex:none;justify-content:space-between;align-items:center;padding:12px 28px 4px;font-weight:700;font-size:15px}
+.sb svg{width:64px;height:12px;fill:currentColor}
+.dummy{padding-top:3px}
+}
+@media(min-width:900px){.note{display:block;width:250px;color:#111}.note h1{font-size:32px;line-height:1.1;margin-bottom:14px}.note p{margin-bottom:10px}}
+.hd{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hd small{display:block;color:var(--sub);font-size:13px}
+.hd h1{font-size:30px;line-height:1.15;font-weight:800}
+.hd .cnt{color:var(--sub);font-size:13px;white-space:nowrap;padding-bottom:4px}
+.back{display:flex;align-items:center;gap:2px;height:44px;padding:0 10px;font-size:16px}
+.back svg,.chev{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+.tabs button{position:relative;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--sub)}
+.tabs button[aria-current=page]{color:var(--ink);font-weight:700}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs .bd{position:absolute;top:5px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:13px;line-height:18px;min-width:18px;padding:0 5px;border-radius:9px;font-weight:700}
+.seg{display:flex;gap:8px;padding:4px 16px 10px;overflow-x:auto}
+.seg button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
+.today{background:var(--tag);color:#111;padding:14px 16px 16px}
+.today small{display:block;font-size:13px}
+.today .big{font-size:20px;font-weight:800;line-height:1.35;margin:2px 0 6px}
+.today .big .num{font-size:30px;margin:0 2px}
+.today ul{list-style:none;margin:0;padding:0}
+.today li{display:flex;gap:10px;padding:6px 0;border-top:1px solid rgba(0,0,0,.16);font-size:14px}
+.today li b{flex:none;white-space:nowrap}
+.sec{padding:20px 16px 6px;font-size:13px;color:var(--sub);font-weight:700;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+.rate{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1px}
+.rate .p{width:100%;font-size:13px;color:var(--sub);line-height:1.3}
+.rate .n{font-size:30px}
+.rate .u{font-size:13px;font-weight:700}
+.prov{font-size:13px;color:var(--sub);line-height:1.4}
+.ttl{font-size:15px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bds{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
+.bdg{font-size:13px;line-height:20px;padding:0 6px;border-radius:4px;white-space:nowrap}
+.b-e{background:var(--ink);color:var(--inv)}
+.b-c{box-shadow:inset 0 0 0 1px var(--ink)}
+.rep{font-size:13px;color:var(--sub)}
+.left{text-align:right;white-space:nowrap}
+.left small{display:block;font-size:13px;color:var(--sub);line-height:1.3}
+.left .num{font-size:28px}
+.left .u{font-size:13px;font-weight:700;margin-left:1px}
+.left .jp{font-size:19px;font-weight:900;line-height:1.2}
+.left.hot,.left.hot small{color:var(--red)}
+.mst{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--red);border-radius:50%;color:var(--red);font-weight:900;font-size:14px;transform:rotate(-12deg);box-shadow:inset 0 0 0 1.5px var(--bg),inset 0 0 0 3px var(--red);line-height:1}
+.stamp{position:absolute;right:16px;top:14px;width:72px;height:72px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;font-weight:900;font-size:32px;transform:rotate(-12deg);box-shadow:inset 0 0 0 2px var(--tag),inset 0 0 0 4px var(--red);font-family:"Noto Sans JP",sans-serif}
+.new{animation:press .4s cubic-bezier(.2,.8,.3,1.25) both}
+@keyframes press{0%{transform:scale(1.7) rotate(-12deg);opacity:0}60%{transform:scale(.93) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.new{animation:none}.bar i{transition:none!important}}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none}
+.pri{background:var(--ink);color:var(--inv)}
+.sec2{box-shadow:inset 0 0 0 1.5px var(--line)}
+.ghost{height:44px;color:var(--sub);font-weight:500}
+.btn[disabled]{opacity:.3;cursor:default}
+.ask{margin:6px 16px 12px;border:1.5px solid var(--ink);border-radius:12px;padding:14px}
+.ask p{margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.two .btn{height:44px;font-size:15px}
+.off{display:block;width:calc(100% - 32px);margin:0 16px 8px;text-align:left;font-size:13px;color:var(--sub);padding:8px 0;border-bottom:1px solid var(--line)}
+.empty{padding:28px 16px}
+.empty h3{font-size:18px;margin-bottom:6px}
+.empty p{color:var(--sub);margin-bottom:16px}
+.ob{display:flex;flex-direction:column;min-height:100%}
+.ob .body{flex:1;padding:4px 16px 16px}
+.ob .foot{position:sticky;bottom:0;background:var(--bg);padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:6px}
+.obtop{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 6px 0 0}
+.prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:1;margin-left:16px}
+.prog i{height:4px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+.ob h2{font-size:26px;line-height:1.3;font-weight:800;margin:10px 0 6px;text-wrap:balance}
+.ob .lead{color:var(--sub)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 12px;border-radius:10px;background:var(--face);text-align:left;font-weight:600;line-height:1.35;box-shadow:inset 0 0 0 1.5px transparent}
+.opt[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ck{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center}
+.ck svg{width:14px;height:14px;stroke:var(--inv);fill:none;stroke-width:3;display:none}
+[aria-pressed=true] .ck{background:var(--ink);box-shadow:none}
+[aria-pressed=true] .ck svg{display:block}
+.counter{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tag);color:#111;border-radius:10px;padding:8px 14px;font-weight:700}
+.counter .num{font-size:36px;margin-right:2px}
+.found{margin-top:14px;font-weight:700}
+.hero{background:var(--tag);color:#111;padding:20px 16px 26px}
+.icon{width:56px;height:56px;border-radius:14px;background:#111;color:var(--tag);display:grid;place-items:center;font-weight:900;font-size:30px;font-family:"Noto Sans JP",sans-serif;margin-bottom:28px}
+.hero h2{font-size:30px;line-height:1.25;margin:0 0 10px}
+.losses{list-style:none;margin:6px 0 0;padding:0}
+.losses li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.losses li span{display:block;font-size:13px;color:var(--sub);font-weight:400}
+.priv{margin-top:16px;font-size:13px;color:var(--sub)}
+.steps{list-style:none;margin:28px 0 0;padding:0}
+.steps li{display:flex;gap:12px;align-items:center;padding:12px 0;color:var(--sub);font-weight:600}
+.steps li.on{color:var(--ink)}
+.steps .ck{box-shadow:inset 0 0 0 1.5px var(--line)}
+.steps li.done .ck{background:var(--ink);box-shadow:none}
+.steps li.done .ck svg{display:block}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 3s linear}
+.total{display:flex;align-items:baseline;gap:6px;margin:12px 0 4px}
+.total .num{font-size:72px}
+.total b{font-size:20px}
+.stats{margin:10px 0 0}
+.stats div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.stats .num{font-size:28px}
+.list0{margin:0 -16px}
+.tagw{margin:20px -16px 0}
+.tagc{position:relative;margin:4px 16px 0;background:var(--tag);color:#111;padding:18px 18px 18px 48px;clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%);border-radius:0 10px 10px 0}
+.tagc::before{content:"";position:absolute;left:20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg)}
+.tagc .prov{color:#111}
+.tagc .rate .p,.tagc .rate .u{color:#111;font-size:16px}
+.tagc .rate .n{font-size:68px}
+.tagc h2{font-size:18px;line-height:1.4;margin-top:6px;padding-right:8px}
+.dl{margin:8px 16px 0;padding:0}
+.dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dl dt{color:var(--sub);font-size:14px}
+.dl dd{margin:0}
+.dl .hot{color:var(--red);font-weight:700}
+.mine{font-weight:700}
+.foot2{position:sticky;bottom:0;background:var(--bg);padding:12px 16px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.fine{font-size:13px;color:var(--sub);padding:12px 16px 20px}
+.todo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 16px 10px 10px;border-bottom:1px solid var(--line)}
+.todo .tap{text-align:left;width:100%;padding:4px 0}
+.cb{width:44px;height:44px;display:grid;place-items:center}
+.cb i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--sub)}
+.todo.gone{opacity:.45}
+details summary{list-style:none;cursor:pointer;padding:20px 16px 8px;font-size:13px;color:var(--sub);font-weight:700}
+details summary::-webkit-details-marker{display:none}
+.grp{margin:0 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.it{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.it:last-child{border-bottom:0}
+.it .v{color:var(--sub);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:right}
+.it .mini{display:flex;gap:6px}
+.it .mini button{height:36px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.txt{padding:12px 14px;font-size:14px;color:var(--sub)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pills button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line)}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink);font-weight:700}
+.cities{margin-top:10px}
+.cities .opt{width:100%;margin-bottom:8px}
+.ov{position:absolute;inset:0;z-index:20}
+.scrim{background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.sheet{width:100%;max-height:92%;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:20px;margin-bottom:4px}
+.sheet .lab{font-weight:700;margin-top:18px}
+.sheet select{height:44px;font-size:16px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);margin-top:8px;background:var(--bg)}
+.sheet .btn{margin-top:22px}
+.osd{display:grid;place-items:center;background:rgba(0,0,0,.35)}
+.alert{width:272px;border-radius:14px;background:light-dark(#f2f2f4,#2c2c2e);text-align:center;overflow:hidden}
+.alert h4{margin:0;padding:18px 16px 4px;font-size:16px;line-height:1.35}
+.alert p{font-size:13px;padding:0 16px 16px;line-height:1.4}
+.alert .two{gap:0;border-top:1px solid rgba(128,128,128,.35)}
+.alert .two button{height:44px;color:#0a7aff;font-size:16px}
+.alert .two button+button{border-left:1px solid rgba(128,128,128,.35);font-weight:700}
+.lock{background:#1f2a36;color:#fff;padding:48px 14px 20px;display:flex;flex-direction:column}
+.lock .clock{text-align:center;font-size:84px;margin:8px 0 2px}
+.lock .date{text-align:center;font-weight:600;margin-bottom:28px}
+.nt{display:block;width:100%;background:#f2f2f2;color:#111;border-radius:18px;padding:12px 14px;text-align:left}
+.nt .h{display:flex;align-items:center;gap:8px;font-size:13px;color:#555;margin-bottom:4px}
+.nt .h i{width:22px;height:22px;border-radius:6px;background:var(--tag);color:#111;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
+.nt .h span{margin-left:auto}
+.nt b{display:block;line-height:1.4}
+.nt p{font-size:14px;line-height:1.45}
+.lock .hint{font-size:13px;color:#b9c3cf;margin:0 4px 10px}
+.lock .close{margin-top:auto;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.home{background:#2e3d34;padding:52px 22px 20px;display:flex;flex-direction:column}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.wd{grid-column:span 2;grid-row:span 2;aspect-ratio:1;background:var(--tag);color:#111;border-radius:22px;padding:14px;display:flex;flex-direction:column;text-align:left}
+.wd small{font-size:13px;font-weight:700}
+.wd .w1{font-size:15px;font-weight:800;line-height:1.3;margin-top:6px}
+.wd .w1 .num{font-size:34px;display:block}
+.wd .w2{margin-top:auto;font-size:13px;line-height:1.35;border-top:1px solid rgba(0,0,0,.2);padding-top:6px}
+.ap{display:grid;gap:5px;justify-items:center;font-size:13px;color:#e8efe9}
+.ap i{width:100%;aspect-ratio:1;border-radius:14px;display:block}
+.home .close{margin-top:auto;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="note">
+    <h1>お得通知<br>画面モック</h1>
+    <p>ダミーデータで動きます。キャンペーンの内容はすべて架空です。</p>
+    <p>状態はこのブラウザにだけ保存されます。設定タブの下に「日付を進める」「通知を試す」「ウィジェットを見る」「最初からやり直す」があります。</p>
+  </div>
+  <div class="app" id="app">
+    <div class="sb"><span>9:41</span><svg viewBox="0 0 64 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="38" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="40" y="2.5" width="15" height="7" rx="1.5"/><rect x="61" y="4" width="2" height="4" rx="1"/></svg></div>
+    <div class="dummy"><span>ダミーデータで動くモック</span><span id="dd"></span></div>
+    <main class="view" id="v"></main>
+    <nav class="tabs" id="tabs" aria-label="タブ"></nav>
+    <div id="ov"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const M = window.MOCK;
+const KEY = 'otoku-mock-v1';
+const init = () => ({ r: { n: 'O1' }, wallet: [], pref: null, city: null, entered: [], shift: 0, tab: 'H', filter: 'all',
+  notify: { asked: false, enabled: false, mode: 'each', time: '8:00', min: 500, declined: null } });
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)) || init(); } catch (e) { st = init(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let ov = null, fresh = null, timers = [];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D0 = new Date(); D0.setHours(0, 0, 0, 0);
+const day = (o) => new Date(D0.getFullYear(), D0.getMonth(), D0.getDate() + o);
+const W = '日月火水木金土';
+const fmt = (o) => { const d = day(o); return `${d.getMonth() + 1}月${d.getDate()}日（${W[d.getDay()]}）`; };
+const T = () => st.shift;
+const C = M.campaigns;
+const byId = (id) => C.find((c) => c.id === id);
+const isIn = (c) => st.entered.includes(c.id);
+const matched = (c) => c.pay.some((p) => st.wallet.includes(p)) && (!c.city || c.city === st.city);
+const live = (c) => c.e >= T();
+const started = (c) => c.s <= T();
+const entryOpen = (c) => c.entry && !isIn(c) && c.dl != null && c.dl >= T();
+const keyOf = (c) => (entryOpen(c) ? c.dl : c.e);
+const mine = () => C.filter((c) => matched(c) && live(c));
+const todos = () => mine().filter(entryOpen).sort((a, b) => a.dl - b.dl);
+const notifiable = (c) => matched(c) && entryOpen(c) && (c.cap == null || !st.notify.min || c.cap >= st.notify.min);
+const check = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+const chev = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const yen = (n) => n.toLocaleString('ja-JP');
+
+function rateHTML(r) {
+  const m = r.match(/^(最大)?([\d,.]+)(.*)$/);
+  const p = m ? m[1] || '' : '', n = m ? m[2] : r, u = m ? m[3] : '';
+  return `<span class="rate">${p ? `<span class="p">${p}</span>` : ''}<span class="n num">${esc(n)}</span><span class="u">${esc(u)}</span></span>`;
+}
+function leftHTML(c) {
+  if (!started(c)) return `<span class="left"><small>開始まで</small><span class="num">${c.s - T()}</span><span class="u">日</span></span>`;
+  const n = keyOf(c) - T(), lbl = entryOpen(c) ? '締切' : '終了';
+  if (n <= 1) return `<span class="left hot"><small>${lbl}</small><span class="jp">${n === 0 ? '今日' : '明日'}</span></span>`;
+  return `<span class="left"><small>${lbl}まで</small><span class="num">${n}</span><span class="u">日</span></span>`;
+}
+function badges(c) {
+  let b = '';
+  if (isIn(c)) b += `<span class="mst${fresh === c.id ? ' new' : ''}">済</span>`;
+  else if (c.entry) b += '<span class="bdg b-e">要エントリー</span>';
+  if (c.city) b += '<span class="bdg b-c">自治体</span>';
+  if (c.repeat) b += `<span class="rep">${esc(c.repeat)}</span>`;
+  return b ? `<span class="bds">${b}</span>` : '';
+}
+const row = (c) => `<button class="row" data-a="open" data-v="${c.id}">${rateHTML(c.rate)}<span><span class="prov">${esc(c.provider)}</span><span class="ttl">${esc(c.title)}</span>${badges(c)}</span>${leftHTML(c)}</button>`;
+
+function obTop(step, back) {
+  const bars = Array.from({ length: 6 }, (_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('');
+  return `<div class="obtop">${back ? `<button class="back" data-a="go" data-v="${back}"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>戻る</button>` : '<span></span>'}<div class="prog">${bars}</div></div>`;
+}
+const counter = () => `<div class="counter"><span>あなた向けのお得</span><span><span class="num">${mine().length}</span>件</span></div>`;
+const optsHTML = (list) => `<div class="opts">${list.map((w) => `<button class="opt" data-a="wal" data-v="${esc(w)}" aria-pressed="${st.wallet.includes(w)}">${esc(w)}<span class="ck">${check}</span></button>`).join('')}</div>`;
+const WAL = { O2: ['card', '持っている<br>クレジットカードは？', 'O1', 'O3'], O3: ['qr', 'よく使う<br>QR決済・電子マネーは？', 'O2', 'O4'], O4: ['point', 'ためている<br>共通ポイントは？', 'O3', 'O5'] };
+
+function cityPicker() {
+  const prefs = Object.keys(M.areas);
+  let h = `<div class="pills">${prefs.map((p) => `<button data-a="pref" data-v="${p}" aria-pressed="${st.pref === p}">${p}</button>`).join('')}</div>`;
+  if (st.pref) h += `<div class="cities">${M.areas[st.pref].map((c) => `<button class="opt" data-a="city" data-v="${c}" aria-pressed="${st.city === c}">${c}<span class="ck">${check}</span></button>`).join('')}</div>`;
+  if (st.city) {
+    const n = mine().filter((c) => c.city).length;
+    h += `<p class="found">${n ? `${esc(st.city)}の還元が${n}件見つかりました。` : `${esc(st.city)}の還元は、今は見つかりません。始まったらここに並びます。`}</p>`;
+  }
+  return h;
+}
+
+const S = {
+  O1: () => `<div class="ob"><div class="hero"><div class="icon">得</div><h2>動かないと損する<br>お得だけ、知らせます。</h2><p>持っている決済と住んでいる街に合わせて、エントリーや締め切りを見張ります。</p></div>
+    <div class="body"><ul class="losses"><li>エントリーを忘れて、還元されなかった<span>エントリー必須のキャンペーンは少なくありません</span></li><li>住んでいる市の還元を、終わってから知った<span>自治体の還元は最大20〜30%のことも</span></li><li>期間限定のお得が、いつの間にか終わっていた<span>締め切りの前日にお知らせします</span></li></ul>
+    <p class="priv">保存するのは、持っている決済の種類と市区町村だけです。カード番号や利用明細は聞きません。</p></div>
+    <div class="foot"><button class="btn pri" data-a="go" data-v="O2">はじめる</button></div></div>`,
+  wal: (id) => { const [g, q, b, nx] = WAL[id]; const step = { O2: 1, O3: 2, O4: 3 }[id];
+    return `<div class="ob">${obTop(step, b)}<div class="body"><h2>${q}</h2><p class="lead">${id === 'O2' ? '複数選べます。あとから設定で変えられます。' : '持っていなければ、そのまま次へ進めます。'}</p>${optsHTML(M.wallets[g])}</div>
+    <div class="foot">${counter()}<button class="btn pri" data-a="go" data-v="${nx}">次へ</button></div></div>`; },
+  O5: () => `<div class="ob">${obTop(4, 'O4')}<div class="body"><h2>住んでいる<br>市区町村は？</h2><p class="lead">市や区の決済還元と照らし合わせます。</p>${cityPicker()}</div>
+    <div class="foot">${counter()}<button class="btn pri" data-a="go" data-v="O6" ${st.city ? '' : 'disabled'}>次へ</button></div></div>`,
+  O6: () => { const lines = ['財布の中身と照らし合わせています', `${esc(st.city || 'お住まいの街')}の広報をめくっています`, '5と0のつく日を数えています', '締め切りの近い順に並べています'];
+    return `<div class="ob">${obTop(5)}<div class="body"><h2>あなた専用の<br>お得リストを作っています</h2><div class="bar"><i id="bar"></i></div>
+    <ul class="steps">${lines.map((l, i) => `<li id="s${i}"><span class="ck">${check}</span>${l}</li>`).join('')}</ul></div></div>`; },
+  O7: () => { const m = mine(); const td = todos(); const wk = m.filter((c) => started(c) && keyOf(c) - T() <= 6).length; const ct = m.filter((c) => c.city).length;
+    if (!m.length) return `<div class="ob">${obTop(6)}<div class="empty"><h3>今あなたに当てはまるお得はありません</h3><p>持っている決済をもう一度見直してみてください。</p><button class="btn pri" data-a="go" data-v="O2">財布を見直す</button></div></div>`;
+    const top = [...m].filter(started).sort((a, b) => keyOf(a) - keyOf(b)).slice(0, 3);
+    return `<div class="ob">${obTop(6)}<div class="body"><div class="total"><span class="num">${m.length}</span><b>件、見つかりました</b></div><p class="lead">あなたの財布と${esc(st.city)}に当てはまるお得です。</p>
+    <div class="stats"><div><span>エントリーが必要</span><span class="num">${td.length}</span></div><div><span>今週で締め切り・終了</span><span class="num">${wk}</span></div><div><span>${esc(st.city)}の還元</span><span class="num">${ct}</span></div></div>
+    <p class="sec" style="padding-left:0">締め切りが近いもの</p><div class="list0">${top.map(row).join('')}</div></div>
+    <div class="foot"><button class="btn pri" data-a="go" data-v="O8">次へ</button></div></div>`; },
+  O8: () => { const c = todos().filter((x) => started(x) || x.dl != null)[0];
+    if (!c) return `<div class="ob"><div class="body"><h2>エントリーが必要なものは、今はありません</h2><p class="lead">新しく出たら、やることに並びます。</p></div><div class="foot"><button class="btn pri" data-a="home">ホームへ</button></div></div>`;
+    return `<div class="ob"><div class="body"><h2>まず1つ、片づけましょう</h2><p class="lead">締め切りがいちばん近いエントリーです。公式ページでエントリーしたら、判子を押してください。</p><div class="tagw">${tag(c)}</div></div>
+    <div class="foot"><a class="btn sec2" href="${esc(c.url)}" target="_blank" rel="noopener">公式ページでエントリー</a><button class="btn pri" data-a="ob8" data-v="${c.id}">エントリーした</button><button class="btn ghost" data-a="home">あとで</button></div></div>`; },
+  O8done: () => { const c = byId(st.r.id);
+    return `<div class="ob"><div class="body"><h2>1つ片づきました</h2><p class="lead">残りのエントリーは「やること」に並んでいます。締め切りが近づいたらお知らせします。</p><div class="tagw">${tag(c)}</div></div><div class="foot"><button class="btn pri" data-a="home">ホームへ</button></div></div>`; },
+  H: () => {
+    const m = mine(); const f = st.filter;
+    const list = m.filter((c) => f === 'all' || (f === 'entry' ? c.entry : !!c.city));
+    const now = list.filter(started).sort((a, b) => keyOf(a) - keyOf(b));
+    const soon = list.filter((c) => !started(c)).sort((a, b) => a.s - b.s);
+    let h = `<div class="hd"><div><small>${fmt(T())}</small><h1>あなた向け</h1></div><span class="cnt">${m.length}件</span></div>`;
+    h += askCard() + today(m);
+    if (st.notify.asked && !st.notify.enabled) h += '<button class="off" data-a="tab" data-v="S">通知はオフです。設定から変えられます</button>';
+    h += `<div class="seg">${[['all', 'すべて'], ['entry', 'エントリー必須'], ['city', '自治体']].map(([k, l]) => `<button data-a="filter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>`;
+    if (!m.length) return h + `<div class="empty"><h3>今あなたに当てはまるお得はありません</h3><p>持っている決済を見直すと、見つかるかもしれません。</p><button class="btn sec2" data-a="ew">財布を見直す</button></div>`;
+    if (!now.length && !soon.length) h += `<div class="empty"><p>${f === 'city' ? `${esc(st.city)}の還元は、今はありません。` : '該当するものはありません。'}</p></div>`;
+    if (now.length) h += `<p class="sec"><span>開催中</span><span>${now.length}件</span></p>${now.map(row).join('')}`;
+    if (soon.length) h += `<p class="sec"><span>まもなく開始</span><span>${soon.length}件</span></p>${soon.map(row).join('')}`;
+    return h + '<p class="fine">還元率・期間・条件は、各キャンペーンの公式ページで確認してください。</p>';
+  },
+  C: () => {
+    const td = todos();
+    const gone = mine().concat(C.filter((c) => matched(c) && c.e === T() - 1)).filter((c) => c.entry && !isIn(c) && c.dl === T() - 1);
+    const done = C.filter((c) => matched(c) && isIn(c) && c.e >= T() - 1);
+    let h = `<div class="hd"><div><small>エントリーが必要で、まだのもの</small><h1>やること</h1></div><span class="cnt">${td.length}件</span></div>`;
+    if (!td.length && !gone.length) h += '<div class="empty"><h3>エントリー忘れはありません</h3><p>新しく出たら、ここに並びます。</p></div>';
+    h += td.map((c) => `<div class="todo" id="t${c.id}"><button class="cb" data-a="tick" data-v="${c.id}" aria-label="エントリー済みにする"><i></i></button><button class="tap" data-a="open" data-v="${c.id}"><span class="prov">${esc(c.provider)}</span><span class="ttl">${esc(c.title)}</span></button>${leftHTML(c)}</div>`).join('');
+    h += [...new Set(gone)].map((c) => `<div class="todo gone"><span></span><span><span class="prov">${esc(c.provider)}</span><span class="ttl">${esc(c.title)}</span></span><span class="left"><small>期限切れ</small></span></div>`).join('');
+    if (done.length) h += `<details><summary>エントリー済み ${done.length}件</summary>${done.map(row).join('')}</details>`;
+    return h;
+  },
+  S: () => {
+    const n = st.notify;
+    const nv = !n.asked ? 'まだ設定していません' : !n.enabled ? 'オフ' : `${n.mode === 'each' ? 'そのつど' : `毎朝${n.time}にまとめて`}・${n.min ? yen(n.min) + '円以上' : '金額指定なし'}`;
+    return `<div class="hd"><div><h1>設定</h1></div></div>
+    <p class="sec">あなたのこと</p><div class="grp"><button class="it" data-a="ew"><span>財布</span><span class="v">${st.wallet.length ? esc(st.wallet.slice(0, 2).join('、')) + (st.wallet.length > 2 ? ` ほか${st.wallet.length - 2}` : '') : '未登録'}</span>${chev}</button><button class="it" data-a="ea"><span>住まい</span><span class="v">${esc((st.pref || '') + ' ' + (st.city || '未登録'))}</span>${chev}</button></div>
+    <p class="sec">通知</p><div class="grp"><button class="it" data-a="nset"><span>受け取り方</span><span class="v">${nv}</span>${chev}</button></div>
+    <p class="sec">データについて</p><div class="grp"><p class="txt">各社・各自治体の公式ページを毎日確認し、人が内容を確かめてから載せています。どの情報にも公式ページへのリンクがあります。このモックの内容は架空です。</p></div>
+    <p class="sec">モック用</p><div class="grp"><div class="it"><span>日付を進める</span><span class="v">${st.shift ? `+${st.shift}日` : '今日'}</span><span class="mini"><button data-a="shift" data-v="1">+1日</button><button data-a="shift" data-v="0">戻す</button></span></div>
+    <button class="it" data-a="lock"><span>通知を試す</span>${chev}</button><button class="it" data-a="homescr"><span>ウィジェットを見る</span>${chev}</button><button class="it" data-a="reset"><span>最初からやり直す</span>${chev}</button></div><div style="height:24px"></div>`;
+  },
+  D: () => { const c = byId(st.r.id); const yours = c.pay.filter((p) => st.wallet.includes(p));
+    const dlRow = c.entry ? `<div><dt>エントリー締切</dt><dd class="${entryOpen(c) && c.dl - T() <= 1 ? 'hot' : ''}">${c.dl != null ? fmt(c.dl) : '期間中'}${isIn(c) ? '（済）' : ''}</dd></div>` : '<div><dt>エントリー</dt><dd>不要。対象の支払いで自動的に還元</dd></div>';
+    return `<button class="back" data-a="back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>戻る</button>${tag(c)}
+    <dl class="dl"><div><dt>期間</dt><dd>${fmt(c.s)}〜${fmt(c.e)}${c.repeat ? `<br>${esc(c.repeat)}` : ''}</dd></div>${dlRow}
+    <div><dt>還元の上限</dt><dd>${c.cap ? yen(c.cap) + '円相当' : '上限なし'}</dd></div><div><dt>条件</dt><dd>${esc(c.cond)}</dd></div>
+    <div><dt>対象</dt><dd>${c.pay.map((p) => yours.includes(p) ? `<span class="mine">${esc(p)}（お持ち）</span>` : esc(p)).join('、')}</dd></div>${c.city ? `<div><dt>地域</dt><dd>${esc(c.city)}</dd></div>` : ''}</dl>
+    <p class="fine">還元率・期間・条件は、公式ページで必ず確認してください。</p>
+    <div class="foot2"><a class="btn ${c.entry && !isIn(c) ? 'sec2' : 'pri'}" href="${esc(c.url)}" target="_blank" rel="noopener">公式ページを開く</a>${c.entry ? (isIn(c) ? `<button class="btn ghost" data-a="unenter" data-v="${c.id}">エントリー済みを取り消す</button>` : `<button class="btn pri" data-a="enter" data-v="${c.id}">エントリー済みにする</button>`) : ''}</div>`; },
+  WE: () => `<button class="back" data-a="tab" data-v="S"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>設定</button><div class="ob"><div class="body"><h2>財布</h2>${counter()}
+    <p class="sec" style="padding-left:0">クレジットカード</p>${optsHTML(M.wallets.card)}<p class="sec" style="padding-left:0">QR決済・電子マネー</p>${optsHTML(M.wallets.qr)}<p class="sec" style="padding-left:0">共通ポイント</p>${optsHTML(M.wallets.point)}</div>
+    <div class="foot"><button class="btn pri" data-a="tab" data-v="S">保存</button></div></div>`,
+  AE: () => `<button class="back" data-a="tab" data-v="S"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>設定</button><div class="ob"><div class="body"><h2>住まい</h2>${cityPicker()}</div>
+    <div class="foot"><button class="btn pri" data-a="tab" data-v="S" ${st.city ? '' : 'disabled'}>保存</button></div></div>`
+};
+
+function tag(c) {
+  return `<div class="tagc"><span class="prov">${esc(c.provider)}</span>${rateHTML(c.rate)}<h2>${esc(c.title)}</h2>${isIn(c) ? `<span class="stamp${fresh === c.id ? ' new' : ''}">済</span>` : ''}</div>`;
+}
+function today(m) {
+  const d = day(T()).getDate(); const has = (w) => st.wallet.includes(w);
+  let big = '';
+  if (has('楽天カード') || has('楽天ペイ') || has('楽天ポイント')) {
+    if (d % 5 === 0) big = '今日は5と0のつく日です';
+    else { let k = 1; while (day(T() + k).getDate() % 5) k++; big = `次の5と0のつく日まで<span class="num">${k}</span>日`; }
+  } else if (has('イオンカード') && (d === 20 || d === 30)) big = '今日はお客さま感謝デーです';
+  const urgent = m.filter((c) => started(c) && keyOf(c) - T() <= 1).sort((a, b) => keyOf(a) - keyOf(b));
+  if (!big) big = urgent.length ? `急ぎのものが${urgent.length}件あります` : '今日が締め切りのものはありません';
+  const li = urgent.map((c) => `<li><b>${keyOf(c) === T() ? '今日まで' : '明日まで'}</b><span>${esc(c.provider)} ${esc(c.title)}</span></li>`).join('');
+  return `<div class="today"><small>今日 ${fmt(T())}</small><p class="big">${big}</p>${li ? `<ul>${li}</ul>` : ''}</div>`;
+}
+function askTarget() {
+  const n = st.notify;
+  if (n.asked || (n.declined != null && T() - n.declined < 7)) return null;
+  return todos().filter((c) => notifiable(c) && c.dl - T() <= 1)[0] || null;
+}
+function askCard() {
+  const c = askTarget(); if (!c) return '';
+  return `<div class="ask"><p>${esc(c.provider)}「${esc(c.title)}」のエントリー締め切りが${c.dl === T() ? '今日' : '明日'}です。締め切りの前日に、通知でお知らせしましょうか。</p><div class="two"><button class="btn sec2" data-a="askno">今はいい</button><button class="btn pri" data-a="askyes">知らせてほしい</button></div></div>`;
+}
+
+function overlay() {
+  const o = $('ov'); const n = st.notify;
+  if (!ov) { o.innerHTML = ''; return; }
+  if (ov === 'os') o.innerHTML = `<div class="ov osd"><div class="alert"><h4>"お得通知"は通知を送信します。よろしいですか？</h4><p>通知方法は、テキスト、サウンド、アイコンバッジが利用できる可能性があります。通知方法は"設定"で設定できます。</p><div class="two"><button data-a="osno">許可しない</button><button data-a="osyes">許可</button></div></div></div>`;
+  if (ov === 'sheet') o.innerHTML = `<div class="ov scrim"><div class="sheet"><h3>通知の受け取り方</h3><p class="lead" style="color:var(--sub)">通知するのは、あなたに当てはまり、エントリーなどの行動が必要で、期限があるものだけです。</p>
+    <p class="lab">届け方</p><div class="pills">${[['each', 'そのつど'], ['morning', '毎朝まとめて1通']].map(([k, l]) => `<button data-a="mode" data-v="${k}" aria-pressed="${n.mode === k}">${l}</button>`).join('')}</div>
+    ${n.mode === 'morning' ? `<select id="ntime" aria-label="時刻">${['6:30', '7:00', '7:30', '8:00', '8:30', '9:00'].map((t) => `<option ${t === n.time ? 'selected' : ''}>${t}</option>`).join('')}</select>` : ''}
+    <p class="lab">還元がこの金額以上のものだけ</p><div class="pills">${[0, 100, 500, 1000].map((v) => `<button data-a="min" data-v="${v}" aria-pressed="${n.min === v}">${v ? yen(v) + '円' : '指定なし'}</button>`).join('')}</div>
+    <button class="btn pri" data-a="sheetok">保存</button>${n.enabled ? '<button class="btn ghost" data-a="notioff">通知をオフにする</button>' : ''}</div></div>`;
+  if (ov === 'lock') {
+    const list = todos().filter(notifiable);
+    let card;
+    if (!list.length) card = '<div class="nt"><b>通知の条件に合うものは、今はありません</b><p>行動が必要で期限があるものが出ると、ここに届きます。</p></div>';
+    else if (n.mode === 'morning') card = `<button class="nt" data-a="ntopen" data-v="${list[0].id}"><span class="h"><i>得</i>お得通知<span>${esc(n.time)}</span></span><b>今朝のお得 ${list.length}件</b><p>${list.slice(0, 3).map((c) => esc(c.provider + ' ' + c.title)).join('／')}</p></button>`;
+    else { const c = list[0]; const k = c.dl - T();
+      card = `<button class="nt" data-a="ntopen" data-v="${c.id}"><span class="h"><i>得</i>お得通知<span>今</span></span><b>明日締め切り：${esc(c.provider)} ${esc(c.title)}</b><p>${c.cap ? `エントリーすると最大${yen(c.cap)}円相当の還元が受けられます。` : '忘れないうちにエントリーしておきましょう。'}</p></button>`; }
+    const d = day(T());
+    o.innerHTML = `<div class="ov lock"><div class="clock num">9:41</div><div class="date">${d.getMonth() + 1}月${d.getDate()}日 ${W[d.getDay()]}曜日</div><p class="hint">${n.enabled ? '締め切りの前日に届く通知の見た目です。' : '通知がオフなので、実際には届きません。見た目の確認用です。'}</p>${card}<button class="btn close" data-a="close">閉じる</button></div>`;
+  }
+  if (ov === 'home') {
+    const d = day(T()).getDate(); const urgent = mine().filter((c) => started(c) && keyOf(c) - T() <= 1)[0];
+    let k = 0; while (day(T() + k).getDate() % 5) k++;
+    const rk = ['楽天カード', '楽天ペイ', '楽天ポイント'].some((w) => st.wallet.includes(w));
+    const w1 = !rk ? `やること<span class="num">${todos().length}件</span>` : k === 0 ? '今日は<span class="num">5と0</span>のつく日' : `5と0のつく日まで<span class="num">あと${k}日</span>`;
+    const w2 = urgent ? `${keyOf(urgent) === T() ? '今日まで' : '明日まで'}：${esc(urgent.provider)} ${esc(urgent.title)}` : `やること ${todos().length}件`;
+    const apps = ['写真', 'カメラ', 'メモ', '地図', '天気', '時計', 'カレンダー', 'メール', 'ミュージック', '設定', 'ウォレット', '計算機'];
+    const tones = ['#c9d3cb', '#a7b5ab', '#e3e0d6', '#8fa496', '#d6dcd3', '#b8c4bb'];
+    o.innerHTML = `<div class="ov home"><div class="hg"><button class="wd" data-a="close"><small>お得通知</small><span class="w1">${w1}</span><span class="w2">${w2}</span></button>${apps.map((a, i) => `<span class="ap"><i style="background:${tones[i % 6]}"></i>${a}</span>`).join('')}</div><button class="btn close" data-a="close">閉じる</button></div>`;
+  }
+}
+
+function tabs() {
+  const t = $('tabs');
+  if (/^O/.test(st.r.n)) { t.hidden = true; return; }
+  t.hidden = false;
+  const n = todos().length;
+  const I = { H: '<path d="M4 6h16M4 12h16M4 18h10"/>', C: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>', S: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>' };
+  t.innerHTML = [['H', 'あなた向け'], ['C', 'やること'], ['S', '設定']].map(([k, l]) => `<button data-a="tab" data-v="${k}" ${st.tab === k && ['H', 'C', 'S'].includes(st.r.n) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${I[k]}</svg>${l}${k === 'C' && n ? `<span class="bd">${n}</span>` : ''}</button>`).join('');
+}
+
+let lastRoute = '';
+function render() {
+  timers.forEach(clearTimeout); timers = [];
+  const v = $('v'); const r = st.r.n; const keep = lastRoute === r + (st.r.id || '') ? v.scrollTop : 0;
+  v.innerHTML = WAL[r] ? S.wal(r) : S[r]();
+  v.scrollTop = keep; lastRoute = r + (st.r.id || '');
+  $('dd').textContent = st.shift ? `+${st.shift}日の世界` : '';
+  tabs(); overlay(); fresh = null; save();
+  if (r === 'O6') {
+    timers.push(setTimeout(() => { const b = $('bar'); if (b) b.style.width = '100%'; }, 30));
+    [0, 1, 2, 3].forEach((i) => timers.push(setTimeout(() => { const li = $('s' + i); if (!li) return; li.classList.add('on'); if (i) $('s' + (i - 1)).classList.add('done'); }, i * 750)));
+    timers.push(setTimeout(() => { $('s3').classList.add('done'); }, 2900));
+    timers.push(setTimeout(() => go('O7'), 3200));
+  }
+}
+function go(n, extra) { st.r = Object.assign({ n }, extra || {}); render(); }
+
+const act = {
+  go: (v) => go(v),
+  wal: (v) => { const i = st.wallet.indexOf(v); i < 0 ? st.wallet.push(v) : st.wallet.splice(i, 1); render(); },
+  pref: (v) => { if (st.pref !== v) { st.pref = v; st.city = null; } render(); },
+  city: (v) => { st.city = v; render(); },
+  ob8: (v) => { st.entered.push(v); fresh = v; go('O8done', { id: v }); },
+  home: () => { st.tab = 'H'; go('H'); },
+  tab: (v) => { st.tab = v; go(v); },
+  filter: (v) => { st.filter = v; render(); },
+  open: (v) => go('D', { id: v, from: st.r.n === 'D' ? st.r.from : st.r.n }),
+  back: () => go(st.r.from || st.tab),
+  enter: (v) => { st.entered.push(v); fresh = v; render(); },
+  unenter: (v) => { st.entered = st.entered.filter((x) => x !== v); render(); },
+  tick: (v, el) => { const row = el.closest('.todo'); el.outerHTML = '<span class="cb"><span class="mst new">済</span></span>'; row.style.pointerEvents = 'none'; setTimeout(() => { st.entered.push(v); render(); }, 650); },
+  askyes: () => { ov = 'os'; overlay(); },
+  askno: () => { st.notify.declined = T(); render(); },
+  osyes: () => { st.notify.asked = true; st.notify.enabled = true; ov = 'sheet'; render(); },
+  osno: () => { st.notify.asked = true; st.notify.enabled = false; ov = null; render(); },
+  mode: (v) => { st.notify.mode = v; save(); overlay(); },
+  min: (v) => { st.notify.min = +v; save(); overlay(); },
+  sheetok: () => { ov = null; render(); },
+  notioff: () => { st.notify.enabled = false; ov = null; render(); },
+  nset: () => { ov = st.notify.enabled ? 'sheet' : 'os'; overlay(); },
+  ew: () => go('WE'), ea: () => go('AE'),
+  shift: (v) => { st.shift = v === '0' ? 0 : st.shift + 1; render(); },
+  lock: () => { ov = 'lock'; overlay(); },
+  homescr: () => { ov = 'home'; overlay(); },
+  ntopen: (v) => { ov = null; st.tab = 'H'; go('D', { id: v, from: 'H' }); },
+  close: () => { ov = null; if (st.r.n === 'S') overlay(); else render(); },
+  reset: () => { st = init(); ov = null; go('O1'); }
+};
+$('app').addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; act[b.dataset.a](b.dataset.v, b); });
+$('app').addEventListener('change', (e) => { if (e.target.id === 'ntime') { st.notify.time = e.target.value; save(); } });
+render();
+}
+</script>
+</body>
+</html>
